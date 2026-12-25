@@ -1,444 +1,795 @@
 <!DOCTYPE html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b3a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>การประปาบ้านโคกลอย ตัวใหม่</title><script>window.__installPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__installPrompt=e;var b=document.getElementById('installBtn');if(b){b.style.display='block';b.textContent='📲 ติดตั้งแอปลงเครื่อง';}});window.addEventListener('appinstalled',function(){window.__installPrompt=null;var b=document.getElementById('installBtn');if(b)b.textContent='✅ ติดตั้งแล้ว เปิดจากไอคอนหน้าจอหลักได้เลย';});</script>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Prompt',sans-serif;background:#eef2f5;color:#111}
-header{background:#0b6b3a;color:#fff;padding:14px 12px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.9}
-nav{display:flex;background:#fff;position:sticky;top:64px;z-index:9;border-bottom:1px solid #ddd}
-nav button{flex:1;min-width:0;padding:10px 2px;border:0;background:#fff;font-size:13px;line-height:1.25;cursor:pointer;word-break:break-word}nav button.on{background:#0b6b3a;color:#fff;font-weight:700}
-.page{display:none;padding:12px;max-width:640px;margin:auto}.page.on{display:block}
-.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-label{display:block;font-size:14px;margin:10px 0 4px}input,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:16px}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.btn{width:100%;padding:13px;border:0;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
-.green{background:#0b6b3a;color:#fff}.blue{background:#1877f2;color:#fff}.dark{background:#222;color:#fff}.orange{background:#ff7a00;color:#fff}.gray{background:#e5e7eb}
-.small{font-size:13px;color:#555}.big{font-size:28px;font-weight:800;text-align:center}
-#receiptPreview{background:#fff;width:100%;max-width:384px;margin:10px auto;border:1px dashed #999;padding:10px;font-family:monospace;font-size:14px;line-height:1.35;white-space:pre-wrap;word-break:break-word}
-table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #ddd;padding:5px 3px;text-align:center;word-break:break-word}th{background:#0b6b3a;color:#fff}
-.sum{display:flex;gap:8px}.sum div{flex:1;background:#e8f5ee;border-radius:10px;padding:10px;text-align:center}.sum b{font-size:18px}
-.badge{display:inline-block;background:#ffeeba;padding:2px 8px;border-radius:20px;font-size:12px}
-.rtable{font-size:15px;margin-top:8px}.rtable th{padding:10px 4px;font-size:15px}.rtable td{padding:4px}.rtable td input{padding:10px 4px;text-align:center;font-size:18px;font-weight:700;border:1px solid #bbb}.rtable tfoot th{font-size:17px;padding:11px 4px;background:#fff3cd;color:#000}
-</style></head>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบประปาหมู่บ้าน</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#066b3a">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, 'Prompt', sans-serif; background: #f2f5f2; color: #111; }
+    header { background: #066b3a; color: #fff; padding: 14px 12px; text-align: center; position: sticky; top: 0; z-index: 10; }
+    header h1 { margin: 0; font-size: 19px; line-height: 1.3; }
+    header p { margin: 3px 0 0; font-size: 13px; opacity: 0.9; }
+    nav { display: flex; background: #fff; position: sticky; top: 64px; z-index: 9; border-bottom: 1px solid #ddd; overflow-x: auto; }
+    nav button { flex: 1; min-width: 68px; padding: 10px 4px; border: 0; background: #fff; font-size: 12px; line-height: 1.25; cursor: pointer; color: #333; border-bottom: 3px solid transparent; }
+    nav button.active { color: #066b3a; font-weight: 700; border-bottom-color: #066b3a; }
+    .page { display: none; padding: 12px; max-width: 640px; margin: 0 auto 28px; }
+    .page.on { display: block; }
+    .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+    label { display: block; font-size: 14px; margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; font-family: inherit; background: #fff; }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+    .btn { width: 100%; padding: 13px; border: 0; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+    .green { background: #066b3a; color: #fff; }
+    .blue { background: #1877f2; color: #fff; }
+    .dark { background: #222; color: #fff; }
+    .orange { background: #e67e22; color: #fff; }
+    .gray { background: #e5e7eb; color: #111; }
+    .small { font-size: 13px; color: #555; margin: 6px 0 0; }
+    .big { font-size: 28px; font-weight: 800; text-align: center; }
+    #receiptPreview { background: #fff; width: 100%; max-width: 384px; margin: 10px auto; border: 1px dashed #999; padding: 12px; font-family: monospace; font-size: 13px; line-height: 1.5; white-space: pre-wrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid #ddd; padding: 6px 4px; text-align: center; }
+    th { background: #eef5ee; }
+    .sum { display: flex; gap: 8px; }
+    .sum div { flex: 1; background: #eef5ee; border-radius: 10px; padding: 10px; text-align: center; }
+    .badge { display: inline-block; background: #eef5ee; color: #066b3a; padding: 2px 8px; border-radius: 20px; font-size: 12px; }
+  </style>
+</head>
 <body>
-<div id="loginPage" style="display:block;position:fixed;inset:0;background:#0b6b3a;z-index:999;overflow:auto;padding:24px 16px"><div style="max-width:480px;margin:40px auto;background:#fff;border-radius:16px;padding:24px"><div style="text-align:center;font-size:52px">💧</div><h2 style="text-align:center;margin:4px 0">แอปจดมิเตอร์น้ำประปาหมู่บ้าน</h2><p style="text-align:center;color:#555;line-height:1.7">จดมิเตอร์ คิดค่าน้ำอัตโนมัติ พิมพ์ใบเสร็จ<br>เช็กบ้านที่ตกหล่น ส่งตารางทาง LINE<br>สำรองข้อมูลเข้า LINE ของตัวเอง</p><label>ชื่อหมู่บ้าน</label><input id="loginVillage" placeholder="กรอกชื่อหมู่บ้าน" style="width:100%;padding:14px;font-size:18px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box"><label style="display:block;margin-top:14px">รหัสเปิดใช้</label><input id="loginCode" placeholder="รหัสที่ได้รับจากผู้ขาย" style="width:100%;padding:14px;font-size:18px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box"><button class="btn green" style="width:100%;margin-top:18px;padding:16px;font-size:19px" onclick="doLogin()">เริ่มใช้งาน</button><p class="small" style="text-align:center">ใส่แค่ครั้งแรกครั้งเดียว ครั้งต่อไปกดไอคอนเข้าแอปได้เลย</p></div></div><script>(function(){try{var k=location.pathname.toLowerCase().includes('waterapp')?'waterapp_settings':'kokloy_settings';var st=JSON.parse(localStorage.getItem(k)||'{}');if(st.loginCode)document.getElementById('loginPage').style.display='none';}catch(e){}})();</script><script>window.LOGIN_CODES=['123456','WATER2569'];window.doLogin=function(){var v=document.getElementById('loginVillage').value.trim().replace(/^การประปา/,'');var c=document.getElementById('loginCode').value.trim();if(!v){alert('ใส่ชื่อหมู่บ้านก่อนครับ');return;}if(window.LOGIN_CODES.indexOf(c)<0){alert('รหัสเปิดใช้ไม่ถูกต้องครับ ตรวจรหัสที่ได้รับจากผู้ขายอีกครั้ง');return;}try{var k=location.pathname.toLowerCase().includes('waterapp')?'waterapp_settings':'kokloy_settings';var st=JSON.parse(localStorage.getItem(k)||'{}');st.name=v;st.loginCode=c;localStorage.setItem(k,JSON.stringify(st));}catch(e){}document.getElementById('loginPage').style.display='none';location.reload();};</script><header><h1 id="appTitle">💧 การประปาบ้านโคกลอย</h1><p id="appSub">อัตราค่าน้ำ 5 บาท / หน่วย • เครื่องพิมพ์ MXW-W5 (C15 PRO)</p></header>
-<nav><button class="on" onclick="show(1,this)">🧾 จดมิเตอร์</button><button onclick="show(5,this)">✅ เช็กตกหล่น</button><button onclick="show(2,this)">👥 ลูกบ้าน</button><button onclick="show(3,this)">📊 ตาราง LINE</button><button onclick="show(6,this)">📋 รายงาน</button><button onclick="show(4,this)">💾 สำรอง</button><button onclick="show(7,this)">⚙️ ตั้งค่า</button></nav>
 
-<!-- PAGE 1 -->
-<div id="p1" class="page on">
-<div class="card">
-<div class="row"><button class="btn gray" style="margin:0" onclick="connectBLE()">📡 เชื่อมต่อเครื่องพิมพ์</button><button class="btn gray" style="margin:0" onclick="disconnectBLE()">❌ ตัดการเชื่อมต่อ</button></div>
-<p class="small" id="bleStatus">สถานะ: ยังไม่เชื่อมต่อ</p><p class="small" id="printStatus"></p>
-<label>หมู่</label><select id="village"><option>3</option><option>6</option><option>9</option><option>10</option><option>13</option><option>14</option></select>
-<label>เลือกชื่อลูกบ้าน</label><select id="customer" onchange="fillPrev()"></select>
-<label>เลือกเลขมิเตอร์</label><select id="meter" onchange="selectByMeter()"></select>
-<label>วันที่ (ว/ด/ป)</label><input id="dateInput" type="date">
-<label>เลขครั้งก่อน (อัตโนมัติ)</label><input id="prev" type="number" readonly style="background:#f3f3f3">
-<label>เลขครั้งหลัง (กรอกเฉพาะตัวเลขนี้)</label><input id="curr" type="number" inputmode="numeric" placeholder="เช่น 1250" oninput="calc()">
-<div class="row"><div class="card" style="text-align:center;margin:0">หน่วยที่ใช้<br><b id="units" style="font-size:24px">0</b> หน่วย</div><div class="card" style="text-align:center;margin:0">ยอดเงิน<br><b id="amount" style="font-size:24px;color:#0b6b3a">0</b> บาท</div></div>
-</div>
-<div class="card"><b>ตัวอย่างใบเสร็จ (ดูก่อนพิมพ์)</b><div id="receiptPreview"></div>
-<button class="btn green" onclick="saveOnly()">💾 บันทึก</button>
-<button class="btn dark" onclick="printOnly()">🖨️ สั่งพิมพ์ใบเสร็จ</button>
-<p class="small" id="saveMsg"></p>
-<p class="small">* กดบันทึกก่อนได้ ยังไม่พิมพ์ก็ได้ แล้วค่อยกดสั่งพิมพ์ทีหลัง ใบที่พิมพ์จะเป็นใบที่บันทึกไว้ล่าสุดของคนนี้</p></div>
-</div>
+  <!-- หน้าล็อกอินแรกเข้า -->
+  <div id="loginPage" style="display:block;position:fixed;inset:0;background:#066b3a;z-index:999;overflow:auto;padding:24px;">
+    <div class="card" style="max-width:440px;margin:24px auto;">
+      <h2 style="margin:0 0 6px;color:#066b3a;">เข้าสู่ระบบประปาหมู่บ้าน</h2>
+      <p class="small" style="margin:0 0 12px;">กรอกชื่อหมู่บ้าน หมู่ที่ และรหัสแรกเข้าเพื่อเริ่มใช้งาน</p>
 
-<!-- PAGE 2 -->
-<div id="p2" class="page">
-<div class="card"><h3 style="margin:0" id="custFormTitle">เพิ่มชื่อลูกบ้านล่วงหน้า</h3>
-<label>หมู่</label><select id="nVillage"><option>3</option><option>6</option><option>9</option><option>10</option><option>13</option><option>14</option></select>
-<label>เลขมิเตอร์</label><input id="nMeter" placeholder="เช่น M-001">
-<label>ชื่อ-นามสกุล</label><input id="nName" placeholder="เช่น สมชาย ใจดี">
-<label>เลขเริ่มต้น</label><input id="nStart" type="number" placeholder="เช่น 0 หรือ 100">
-<label>วันที่จดเริ่มต้น (วันที่ของเลขเริ่มต้นนี้)</label><input id="nStartDate" type="date">
-<button class="btn green" id="addCustBtn" onclick="addCustomer()">➕ เพิ่มรายชื่อ</button>
-<button class="btn gray" id="cancelEditBtn" style="display:none" onclick="cancelEdit()">ยกเลิกการแก้ไข</button>
-<p class="small" id="addMsg"></p></div>
-<div class="card"><b>รายชื่อที่เพิ่มไว้ (<span id="custCount">0</span>)</b><div id="custList" class="small"></div></div>
-</div>
+      <label for="loginVillageName">ชื่อหมู่บ้าน</label>
+      <input id="loginVillageName" type="text" placeholder="เช่น บ้านโคกลอย">
 
-<!-- PAGE 3 -->
-<div id="p3" class="page">
-<div class="card"><div class="sum"><div>จำนวนราย<br><b id="sCount">0</b></div><div>หน่วยรวม<br><b id="sUnits">0</b></div><div>ยอดเงินรวม<br><b id="sMoney">0</b> บาท</div></div>
-<label>ดูข้อมูลเก่าแต่ละเดือน</label><select id="filterMonth" onchange="renderTable()"><option value="">ทุกเดือน</option></select><label>กรองหมู่</label><select id="filterVillage" onchange="renderTable()"><option value="">ทุกหมู่</option><option>3</option><option>6</option><option>9</option><option>10</option><option>13</option><option>14</option></select>
-<button class="btn green" onclick="shareLineSummary()">🖼️ แชร์ตารางทาง LINE (ภาพ)</button>
+      <label for="loginMoo">หมู่ที่ (ใส่ได้หลายหมู่ คั่นด้วย ,)</label>
+      <input id="loginMoo" type="text" placeholder="เช่น 9 หรือ 3,4,6,10">
 
-</div>
-<div class="card" style="overflow:auto"><table><thead><tr><th>วันที่</th><th>หมู่</th><th>ชื่อ</th><th>ก่อน-หลัง</th><th>หน่วย</th><th>เงิน</th><th>จัดการ</th></tr></thead><tbody id="tbody"></tbody></table></div>
-</div>
+      <label for="loginCode">รหัสแรกเข้า</label>
+      <input id="loginCode" type="tel" inputmode="numeric" maxlength="8" placeholder="กรอกรหัสตัวเลข 8 หลัก">
 
+      <button class="btn green" type="button" onclick="handleFirstLogin()">เข้าใช้งานแอป</button>
+      <p class="small" id="loginError" style="color:#c62828;margin-top:8px;"></p>
+    </div>
+  </div>
 
-<!-- PAGE 4 -->
-<div id="p4" class="page">
-<div class="card"><b>สำรองข้อมูล</b>
-<button class="btn green" onclick="backupLine()">💬 สำรองข้อมูลส่งเข้า LINE</button>
-<button class="btn orange" onclick="document.getElementById('restoreFile').click()">♻️ กู้คืนข้อมูลจากไฟล์ใน LINE</button>
-<input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreLine(this)">
-<p class="small" id="sheetMsg">กดปุ่มเขียวแล้วเลือกส่งเข้าแชตตัวเองหรือกลุ่มสำรองประปาใน LINE เก็บไฟล์ไว้ กู้คืนให้โหลดไฟล์นั้นลงเครื่องก่อน แล้วกดปุ่มส้มเลือกไฟล์</p>
-<p class="small">สำรองล่าสุด: <span id="lastBackup">ยังไม่เคยสำรอง</span></p>
-</div>
-</div>
+  <!-- ส่วนหัวแอป -->
+  <header>
+    <h1 id="appHeaderTitle">ระบบประปาหมู่บ้าน</h1>
+    <p id="appHeaderSub">จดมิเตอร์ พิมพ์ใบแจ้งหนี้ และสำรองข้อมูลผ่าน LINE</p>
+  </header>
 
-<!-- PAGE 5 -->
-<div id="p5" class="page">
-<div class="card"><b>✅ เช็กคนที่ยังไม่จดเลขหลัง</b>
-<p class="small">เลือกเดือนกับหมู่ แล้วดูรายชื่อที่ยังไม่มีรายการจดในเดือนนั้น กดที่ชื่อเพื่อไปจดได้เลย</p>
-<label>เดือนที่เช็ก</label><select id="missMonth" onchange="renderMissing()"></select>
-<label>หมู่</label><select id="missVillage" onchange="renderMissing()"><option value="">ทุกหมู่</option><option>3</option><option>6</option><option>9</option><option>10</option><option>13</option><option>14</option></select>
-<div class="sum" style="margin-top:12px"><div>ลูกบ้านทั้งหมด<br><b id="missTotal">0</b></div><div>จดแล้ว<br><b id="missDone">0</b></div><div>ยังไม่จด<br><b id="missLeft" style="color:#dc2626">0</b></div></div>
-<p class="small" id="missMsg"></p>
-</div>
-<div class="card"><div id="missList"></div></div>
-</div>
+  <!-- เมนูหลัก 5 หน้า -->
+  <nav>
+    <button type="button" class="active" onclick="show(1, this)">จดมิเตอร์</button>
+    <button type="button" onclick="show(2, this)">ผู้ใช้น้ำ</button>
+    <button type="button" onclick="show(3, this)">สรุปรายเดือน</button>
+    <button type="button" onclick="show(4, this)">สำรอง LINE</button>
+    <button type="button" onclick="show(5, this)">ค้างจด</button>
+  </nav>
 
-<!-- PAGE 6 REPORT -->
-<div id="p6" class="page">
-<div class="card">
-<h2 id="reportTitle" style="text-align:center;margin:4px 0">รายงานส่งยอดประปาบ้านโคกลอย</h2>
-<label>ประจำเดือน</label><select id="rMonth" onchange="renderReport(false)"></select>
-<p class="small">จำนวนเงินดึงจากข้อมูลที่จดไว้ให้อัตโนมัติ ช่องหักกรรมการกรอกเอง ยอดคงเหลือคิดให้เอง</p>
-<table class="rtable"><colgroup><col style="width:17%"><col style="width:27%"><col style="width:29%"><col style="width:27%"></colgroup><thead><tr><th>หมู่ที่</th><th>จำนวนเงิน</th><th>ยอดเงินหักกรรมการ</th><th>ยอดเงินคงเหลือ</th></tr></thead>
-<tbody id="rBody"></tbody>
-<tfoot><tr><th>รวมยอด</th><th id="rTmoney">0</th><th id="rTdeduct">0</th><th id="rTremain">0</th></tr></tfoot></table>
-<label>ยอดส่งจริงหลังหักค่าแรง (บาท)</label><input id="rReal" type="number" inputmode="numeric" oninput="rSave()">
-<label>ยอดค้างจ่ายเดือนนี้ (บาท)</label><input id="rDebt" type="number" inputmode="numeric" oninput="rSave()">
-<button class="btn gray" onclick="rAddRow();rSave()">+ เพิ่มหมู่</button>
-<button class="btn blue" onclick="if(confirm('ดึงยอดจากข้อมูลจดใหม่? ตัวเลขที่แก้เองในตารางจะถูกแทนที่'))renderReport(true)">🔄 ดึงยอดจากข้อมูลจดใหม่</button>
-<button class="btn orange" onclick="rSaveImage()">💾 บันทึกเป็นภาพ</button>
-<button class="btn" style="background:#06c755;color:#fff" onclick="rShareLine()">ส่งไลน์เป็นภาพตาราง</button>
-<button class="btn gray" onclick="rSendLine()">ส่งไลน์เป็นข้อความ</button>
-<p class="small">กดส่งไลน์เป็นภาพตาราง จะได้ตารางมีเส้นเหมือนในแอป เลือกส่งเข้าไลน์ได้เลย</p>
-</div>
-</div>
+  <!-- PAGE 1: จดมิเตอร์และพิมพ์ใบแจ้งหนี้ -->
+  <div id="p1" class="page on">
+    <div class="card">
+      <div class="row">
+        <button class="btn gray" type="button" style="margin:0;" onclick="connectBLE()">เชื่อมเครื่องพิมพ์บลูทูธ</button>
+      </div>
+      <p class="small" id="bleStatus">สถานะเครื่องพิมพ์: ยังไม่ได้เชื่อมต่อ</p>
 
-<!-- PAGE 7 SETTINGS -->
-<div id="p7" class="page">
-<div class="card">
-<h3 style="margin:0">⚙️ ตั้งค่าหมู่บ้าน</h3>
-<p class="small">ตั้งครั้งเดียว แอปจะจำไว้ให้ ชื่อกับค่าน้ำจะเปลี่ยนตามทุกหน้า ทั้งใบเสร็จ ตาราง และรายงาน</p>
-<label>ชื่อหมู่บ้าน</label><input id="setName" placeholder="เช่น บ้านโคกลอย">
-<label>ค่าน้ำหน่วยละ (บาท)</label><input id="setRate" type="number" inputmode="decimal">
-<label>จ่ายขั้นต่ำ (บาท)</label><input id="setMin" type="number" inputmode="decimal">
-<label>หมู่ที่มี (คั่นด้วยจุลภาค)</label><input id="setVillages" placeholder="เช่น 3,6,9,10,13,14">
-<label>ลิงก์ชีทสำรองของหมู่บ้านนี้ (ลงท้าย /exec)</label><input id="setSheetUrl" placeholder="วางลิงก์ชีทของตัวเอง เว้นว่างไว้ใช้ชีทเดิม">
-<p class="small">หมู่บ้านอื่นต้องสร้างชีทของตัวเองก่อน แล้วเอาลิงก์มาวางช่องนี้ ข้อมูลจะได้ไม่ปนกัน</p>
-<details><summary style="font-weight:700;padding:8px 0">โค้ดสำหรับสร้างชีทสำรอง (กดเปิด)</summary>
-<textarea id="sheetCode" readonly rows="8" style="width:100%;font-size:12px">// ===== โค้ดสำหรับ Google Apps Script - ชีตสำรองประปา =====
-// สำรองเข้า (doPost) + กู้คืนออก (doGet)
+      <label for="villageRec">หมู่ที่</label>
+      <select id="villageRec" onchange="renderCustomerSelect()"></select>
 
-function doPost(e){
-  try{
-    var data = JSON.parse(e.postData.contents);
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sh1 = ss.getSheetByName(&#x27;จดน้ำ&#x27;) || ss.insertSheet(&#x27;จดน้ำ&#x27;);
-    sh1.clear();
-    sh1.appendRow([&#x27;วันที่&#x27;,&#x27;หมู่&#x27;,&#x27;ชื่อ&#x27;,&#x27;เลขมิเตอร์&#x27;,&#x27;ก่อน&#x27;,&#x27;หลัง&#x27;,&#x27;หน่วย&#x27;,&#x27;เงิน&#x27;]);
-    (data.records||[]).forEach(function(r){ sh1.appendRow([r.date,r.village,r.name,r.meter,r.prev,r.curr,r.units,r.amount]); });
-    var sh2 = ss.getSheetByName(&#x27;ลูกบ้าน&#x27;) || ss.insertSheet(&#x27;ลูกบ้าน&#x27;);
-    sh2.clear();
-    sh2.appendRow([&#x27;หมู่&#x27;,&#x27;ชื่อ&#x27;,&#x27;เลขมิเตอร์&#x27;,&#x27;เลขครั้งก่อน&#x27;,&#x27;วันที่ล่าสุด&#x27;]);
-    (data.customers||[]).forEach(function(c){ sh2.appendRow([c.village,c.name,c.meter,c.prev||&#x27;&#x27;,c.lastDate||&#x27;&#x27;]); });
-    var sh3 = ss.getSheetByName(&#x27;ประวัติสำรอง&#x27;) || ss.insertSheet(&#x27;ประวัติสำรอง&#x27;);
-    sh3.appendRow([data.savedAt, (data.records||[]).length+&#x27; รายการ&#x27;, (data.customers||[]).length+&#x27; ราย&#x27;]);
-    return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
-  }catch(err){ return ContentService.createTextOutput(JSON.stringify({ok:false,error:err.message})).setMimeType(ContentService.MimeType.JSON); }
-}
+      <label for="customer">เลือกผู้ใช้น้ำ</label>
+      <select id="customer" onchange="fillPrev()"></select>
 
-function fmtD(v){
-  if(!v) return &#x27;&#x27;;
-  if(Object.prototype.toString.call(v)===&#x27;[object Date]&#x27;){
-    var m=(&#x27;0&#x27;+(v.getMonth()+1)).slice(-2), d=(&#x27;0&#x27;+v.getDate()).slice(-2);
-    return v.getFullYear()+&#x27;-&#x27;+m+&#x27;-&#x27;+d;
-  }
-  return String(v).slice(0,10);
-}
+      <label for="meter">ค้นหาเลขมิเตอร์</label>
+      <select id="meter" onchange="selectByMeter()"></select>
 
-function doGet(e){
-  var out;
-  try{
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sh1 = ss.getSheetByName(&#x27;จดน้ำ&#x27;);
-    var sh2 = ss.getSheetByName(&#x27;ลูกบ้าน&#x27;);
-    var records=[], customers=[];
-    if(sh1 &amp;&amp; sh1.getLastRow()&gt;1){
-      sh1.getRange(2,1,sh1.getLastRow()-1,8).getValues().forEach(function(r){
-        if(!r[2]) return;
-        records.push({date:fmtD(r[0]),village:String(r[1]),name:r[2],meter:String(r[3]),prev:Number(r[4])||0,curr:Number(r[5])||0,units:Number(r[6])||0,amount:Number(r[7])||0});
+      <label for="date">วันที่จด</label>
+      <input id="date" type="date">
+
+      <div class="row">
+        <div>
+          <label for="rate">ค่าน้ำ (บาท/หน่วย)</label>
+          <input id="rate" type="number" min="0" step="0.5" value="7" oninput="calcUnits()">
+        </div>
+        <div>
+          <label for="meterFee">ค่าบำรุงมิเตอร์ (บาท)</label>
+          <input id="meterFee" type="number" min="0" step="1" value="10" oninput="calcUnits()">
+        </div>
+      </div>
+
+      <label for="prev">เลขมิเตอร์ครั้งก่อน (หน่วย)</label>
+      <input id="prev" type="number" readonly style="background:#f3f3f3;">
+
+      <label for="curr">เลขมิเตอร์ครั้งนี้ (หน่วย)</label>
+      <input id="curr" type="number" inputmode="numeric" placeholder="เช่น 1250" oninput="calcUnits()">
+
+      <div class="row" style="margin-top:10px;">
+        <div class="card" style="text-align:center;margin:0;background:#eef5ee;">
+          <span class="small">หน่วยที่ใช้</span>
+          <div id="units" class="big">0</div>
+        </div>
+        <div class="card" style="text-align:center;margin:0;background:#eef5ee;">
+          <span class="small">รวมชำระ (บาท)</span>
+          <div id="amount" class="big">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <b>ตัวอย่างใบแจ้งหนี้</b>
+      <div id="receiptPreview"></div>
+      <button class="btn green" type="button" onclick="saveOnly()">บันทึกข้อมูล</button>
+      <button class="btn dark" type="button" onclick="printOnly()">บันทึกและพิมพ์ใบแจ้งหนี้</button>
+      <p class="small" id="saveMsg"></p>
+    </div>
+  </div>
+
+  <!-- PAGE 2: จัดการรายชื่อผู้ใช้น้ำ -->
+  <div id="p2" class="page">
+    <div class="card">
+      <h3 style="margin:0 0 6px;" id="custFormTitle">เพิ่มผู้ใช้น้ำใหม่</h3>
+
+      <label for="villageCust">หมู่ที่</label>
+      <select id="villageCust"></select>
+
+      <label for="inMeter">เลขมิเตอร์</label>
+      <input id="inMeter" type="text" placeholder="เช่น M-001">
+
+      <label for="inName">ชื่อ-นามสกุล</label>
+      <input id="inName" type="text" placeholder="เช่น สมชาย ใจดี">
+
+      <label for="inStart">เลขมิเตอร์เริ่มต้น</label>
+      <input id="inStart" type="number" placeholder="เช่น 0 หรือ 100">
+
+      <label for="inStartDate">วันที่เริ่มใช้งาน</label>
+      <input id="inStartDate" type="date">
+
+      <button class="btn green" type="button" id="addCustBtn" onclick="addCustomer()">เพิ่มผู้ใช้น้ำ</button>
+      <button class="btn gray" type="button" id="cancelEditBtn" style="display:none;" onclick="cancelEdit()">ยกเลิกการแก้ไข</button>
+      <p class="small" id="addMsg"></p>
+    </div>
+
+    <div class="card">
+      <b>รายชื่อทั้งหมด (<span id="custCount">0</span> ราย)</b>
+      <div id="custList" class="small" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: สรุปรายเดือน -->
+  <div id="p3" class="page">
+    <div class="card">
+      <div class="sum">
+        <div>จำนวนบิล<br><b id="sCount">0</b></div>
+        <div>หน่วยรวม<br><b id="sUnits">0</b></div>
+        <div>ยอดรวม (บาท)<br><b id="sMoney">0</b></div>
+      </div>
+
+      <label for="filterMonth">เลือกเดือนที่ต้องการสรุป</label>
+      <select id="filterMonth" onchange="renderTable()"></select>
+
+      <button class="btn green" type="button" onclick="shareLineSummary()">ส่งสรุปรายเดือนเข้า LINE</button>
+    </div>
+
+    <div class="card" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>วันที่</th>
+            <th>หมู่</th>
+            <th>มิเตอร์</th>
+            <th>ชื่อ</th>
+            <th>หน่วย</th>
+            <th>บาท</th>
+          </tr>
+        </thead>
+        <tbody id="logTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PAGE 4: สำรองและกู้คืนข้อมูลผ่าน LINE -->
+  <div id="p4" class="page">
+    <div class="card">
+      <b>สำรองและกู้คืนข้อมูลผ่าน LINE</b>
+      <p class="small" id="activeVillageInfo"></p>
+      <p class="small">สำรองล่าสุด: <span id="lastBackup">ยังไม่เคยสำรอง</span></p>
+
+      <button class="btn green" type="button" onclick="backupLine()">ส่งข้อมูลสำรองไปที่ LINE</button>
+      <button class="btn blue" type="button" onclick="copyLineBackup()">คัดลอกข้อความสำรองไว้ส่ง LINE</button>
+
+      <label for="lineTextBox" style="margin-top:12px;">วางข้อความสำรองที่คัดลอกจากแชท LINE</label>
+      <textarea id="lineTextBox" rows="5" placeholder="วางข้อความที่ขึ้นต้นด้วย WATER_BACKUP: ที่นี่"></textarea>
+
+      <button class="btn dark" type="button" onclick="restoreLineFromText()">กู้คืนข้อมูลจากข้อความ LINE</button>
+      <button class="btn orange" type="button" onclick="document.getElementById('restoreFile').click()">กู้คืนจากไฟล์สำรอง (.json)</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" style="display:none;" onchange="restoreLineFile(this)">
+      <button class="btn gray" type="button" onclick="openEditVillageLogin()">เปลี่ยนชื่อหมู่บ้าน / หมู่ที่</button>
+      <p class="small" id="sheetMsg"></p>
+    </div>
+  </div>
+
+  <!-- PAGE 5: ตรวจสอบรายชื่อค้างจด -->
+  <div id="p5" class="page">
+    <div class="card">
+      <b>เช็กรายชื่อที่ยังไม่ได้จดในเดือนนี้</b>
+      <div class="row">
+        <div>
+          <label for="missMonth">เดือน</label>
+          <select id="missMonth" onchange="renderMissing()"></select>
+        </div>
+        <div>
+          <label for="missVillage">หมู่ที่</label>
+          <select id="missVillage" onchange="renderMissing()"></select>
+        </div>
+      </div>
+      <div id="missList" class="small" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const SESSION_KEY = 'water_village_session_v1';
+    const CUST_KEY = 'water_customers_v1';
+    const LOG_KEY = 'water_logs_v1';
+    const RATE_KEY = 'water_unit_rate_v1';
+    const FEE_KEY = 'water_meter_fee_v1';
+    const LAST_BACKUP_KEY = 'water_last_backup_v1';
+    const LINE_BACKUP_PREFIX = 'WATER_BACKUP:';
+    const FIXED_ENTRY_CODE = '23112525';
+
+    let editingCustId = null;
+    let bleCharacteristic = null;
+
+    function normalizeMoo(moo) {
+      return String(moo || '')
+        .split(',')
+        .map(m => m.trim())
+        .filter(Boolean)
+        .join(',');
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    function getSession() {
+      return loadJson(SESSION_KEY, null);
+    }
+
+    function getMooList() {
+      const s = getSession();
+      if (!s || !s.moo) return [];
+      return normalizeMoo(s.moo).split(',').filter(Boolean);
+    }
+
+    function getFullVillageTitle() {
+      const s = getSession();
+      if (!s || !s.villageName) return 'ระบบประปาหมู่บ้าน';
+      return `การประปา${s.villageName} หมู่ที่ ${s.moo}`;
+    }
+
+    function applySession() {
+      const s = getSession();
+      const gate = document.getElementById('loginPage');
+      if (!s || !s.villageName || !s.moo) {
+        gate.style.display = 'block';
+        return;
+      }
+
+      const fullTitle = getFullVillageTitle();
+      document.title = fullTitle;
+      document.getElementById('appHeaderTitle').textContent = fullTitle;
+      document.getElementById('appHeaderSub').textContent = `หมู่บ้าน${s.villageName} • สำรองข้อมูลผ่าน LINE`;
+      document.getElementById('activeVillageInfo').textContent = `กำลังใช้งาน: ${fullTitle}`;
+
+      const moos = getMooList();
+      const mooOptions = moos.map(m => `<option value="${m}">หมู่ที่ ${m}</option>`).join('');
+      document.getElementById('villageRec').innerHTML = mooOptions;
+      document.getElementById('villageCust').innerHTML = mooOptions;
+      document.getElementById('missVillage').innerHTML = `<option value="">ทุกหมู่</option>` + mooOptions;
+
+      gate.style.display = 'none';
+      renderAll();
+    }
+
+    function handleFirstLogin() {
+      const villageName = document.getElementById('loginVillageName').value.trim();
+      const moo = normalizeMoo(document.getElementById('loginMoo').value);
+      const code = document.getElementById('loginCode').value.replace(/\D/g, '');
+      const err = document.getElementById('loginError');
+
+      if (!villageName || !moo || !code) {
+        err.textContent = 'กรุณากรอกชื่อหมู่บ้าน หมู่ที่ และรหัสแรกเข้าให้ครบ';
+        return;
+      }
+
+      if (code !== FIXED_ENTRY_CODE) {
+        err.textContent = 'รหัสแรกเข้าไม่ถูกต้อง';
+        return;
+      }
+
+      saveJson(SESSION_KEY, { villageName, moo, code });
+      err.textContent = '';
+      applySession();
+    }
+
+    function openEditVillageLogin() {
+      const s = getSession();
+      if (s) {
+        document.getElementById('loginVillageName').value = s.villageName || '';
+        document.getElementById('loginMoo').value = s.moo || '';
+        document.getElementById('loginCode').value = s.code || '';
+      }
+      document.getElementById('loginPage').style.display = 'block';
+    }
+
+    function show(num, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById('p' + num);
+      if (target) target.classList.add('on');
+      if (btn) btn.classList.add('active');
+      if (num === 3) renderTable();
+      if (num === 5) renderMissing();
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function getLastReading(custId, fallbackStart) {
+      const logs = loadJson(LOG_KEY, []).filter(x => x.custId === custId);
+      if (!logs.length) return Number(fallbackStart) || 0;
+      logs.sort((a, b) => (a.date + a.ts).localeCompare(b.date + b.ts));
+      return Number(logs[logs.length - 1].curr) || 0;
+    }
+
+    function renderCustomerSelect() {
+      const moo = document.getElementById('villageRec').value;
+      const list = loadJson(CUST_KEY, []).filter(c => !moo || String(c.moo) === String(moo));
+      const cSel = document.getElementById('customer');
+      const mSel = document.getElementById('meter');
+
+      if (!list.length) {
+        cSel.innerHTML = '<option value="">-- ยังไม่มีรายชื่อในหมู่นี้ --</option>';
+        mSel.innerHTML = '<option value="">-- ไม่มีเลขมิเตอร์ --</option>';
+        document.getElementById('prev').value = '';
+        calcUnits();
+        return;
+      }
+
+      cSel.innerHTML = list.map(c => `<option value="${c.id}">${c.name} (${c.meter})</option>`).join('');
+      mSel.innerHTML = list.map(c => `<option value="${c.id}">${c.meter} - ${c.name}</option>`).join('');
+      fillPrev();
+    }
+
+    function selectByMeter() {
+      document.getElementById('customer').value = document.getElementById('meter').value;
+      fillPrev();
+    }
+
+    function fillPrev() {
+      const id = document.getElementById('customer').value;
+      document.getElementById('meter').value = id;
+      const cust = loadJson(CUST_KEY, []).find(c => c.id === id);
+      document.getElementById('prev').value = cust ? getLastReading(cust.id, cust.start) : '';
+      calcUnits();
+    }
+
+    function buildReceiptText(entry) {
+      const title = getFullVillageTitle();
+      return [
+        title,
+        '--------------------------------',
+        `วันที่จด    : ${entry.date}`,
+        `หมู่ที่      : ${entry.moo}`,
+        `มิเตอร์     : ${entry.meter}`,
+        `ผู้ใช้น้ำ    : ${entry.name}`,
+        `ครั้งก่อน    : ${entry.prev} หน่วย`,
+        `ครั้งนี้     : ${entry.curr} หน่วย`,
+        `ใช้ไป      : ${entry.units} หน่วย`,
+        `ค่าน้ำ      : ${entry.waterCost.toLocaleString('th-TH')} บาท (${entry.rate} บ./หน่วย)`,
+        `ค่าบำรุงมิเตอร์: ${entry.meterFee.toLocaleString('th-TH')} บาท`,
+        '--------------------------------',
+        `รวมชำระ    : ${entry.amount.toLocaleString('th-TH')} บาท`,
+        'ขอบคุณที่ชำระค่าน้ำตรงเวลา'
+      ].join('\n');
+    }
+
+    function calcUnits() {
+      const prev = Number(document.getElementById('prev').value) || 0;
+      const currRaw = document.getElementById('curr').value;
+      const curr = currRaw === '' ? prev : Number(currRaw);
+      const rate = Math.max(0, Number(document.getElementById('rate').value) || 0);
+      const meterFee = Math.max(0, Number(document.getElementById('meterFee').value) || 0);
+      localStorage.setItem(RATE_KEY, String(rate));
+      localStorage.setItem(FEE_KEY, String(meterFee));
+
+      const units = Math.max(0, curr - prev);
+      const waterCost = Math.round(units * rate * 100) / 100;
+      const amount = Math.round((waterCost + meterFee) * 100) / 100;
+      document.getElementById('units').textContent = units;
+      document.getElementById('amount').textContent = amount.toLocaleString('th-TH');
+
+      const cust = loadJson(CUST_KEY, []).find(c => c.id === document.getElementById('customer').value);
+      document.getElementById('receiptPreview').textContent = buildReceiptText({
+        date: document.getElementById('date').value || todayISO(),
+        moo: document.getElementById('villageRec').value || '-',
+        meter: cust ? cust.meter : '-',
+        name: cust ? cust.name : '-',
+        prev,
+        curr,
+        units,
+        rate,
+        waterCost,
+        meterFee,
+        amount
       });
     }
-    if(sh2 &amp;&amp; sh2.getLastRow()&gt;1){
-      sh2.getRange(2,1,sh2.getLastRow()-1,5).getValues().forEach(function(r){
-        if(!r[1]) return;
-        customers.push({village:String(r[0]),name:r[1],meter:String(r[2]),prev:Number(r[3])||0,lastDate:fmtD(r[4])});
-      });
+
+    function saveOnly() {
+      const cust = loadJson(CUST_KEY, []).find(c => c.id === document.getElementById('customer').value);
+      const msg = document.getElementById('saveMsg');
+      if (!cust) {
+        msg.textContent = 'กรุณาเพิ่มและเลือกผู้ใช้น้ำก่อนบันทึก';
+        return null;
+      }
+
+      const prev = Number(document.getElementById('prev').value) || 0;
+      const curr = Number(document.getElementById('curr').value);
+      if (Number.isNaN(curr) || curr < prev) {
+        msg.textContent = 'เลขมิเตอร์ครั้งนี้ต้องไม่น้อยกว่าครั้งก่อน';
+        return null;
+      }
+
+      const rate = Math.max(0, Number(document.getElementById('rate').value) || 0);
+      const meterFee = Math.max(0, Number(document.getElementById('meterFee').value) || 0);
+      const units = curr - prev;
+      const waterCost = Math.round(units * rate * 100) / 100;
+      const amount = Math.round((waterCost + meterFee) * 100) / 100;
+      const entry = {
+        id: 'L' + Date.now(),
+        ts: String(Date.now()),
+        date: document.getElementById('date').value || todayISO(),
+        moo: String(cust.moo),
+        custId: cust.id,
+        meter: cust.meter,
+        name: cust.name,
+        prev,
+        curr,
+        units,
+        rate,
+        waterCost,
+        meterFee,
+        amount
+      };
+
+      const logs = loadJson(LOG_KEY, []);
+      logs.push(entry);
+      saveJson(LOG_KEY, logs);
+
+      document.getElementById('curr').value = '';
+      fillPrev();
+      populateMonthFilters();
+      msg.textContent = `บันทึกบิลของ ${cust.name} (${units} หน่วย / รวม ${amount} บาท) เรียบร้อยแล้ว`;
+      return entry;
     }
-    out = {ok:true,customers:customers,records:records};
-  }catch(err){ out = {ok:false,error:err.message}; }
-  var json = JSON.stringify(out);
-  var cb = e &amp;&amp; e.parameter &amp;&amp; e.parameter.callback;
-  if(cb) return ContentService.createTextOutput(cb+&#x27;(&#x27;+json+&#x27;);&#x27;).setMimeType(ContentService.MimeType.JAVASCRIPT);
-  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
-}
-</textarea>
-<button class="btn gray" onclick="copySheetCode()">📋 คัดลอกโค้ดชีท</button>
-<p class="small">วิธีสร้าง: เปิด Google Sheet เปล่า → ส่วนขยาย → Apps Script → ลบโค้ดเดิม วางโค้ดนี้ → ทำให้ใช้งานได้ → แอปเว็บ → เข้าถึงได้ทุกคน → คัดลอกลิงก์ /exec มาวางช่องข้างบน</p>
-</details>
-<button class="btn green" onclick="saveSettings()">💾 บันทึกการตั้งค่า</button>
-<p class="small" id="setMsg"></p>
-<button class="btn blue" id="installBtn" onclick="installApp()">📲 ติดตั้งแอปลงเครื่อง</button>
-<p class="small">ถ้าไม่เห็นปุ่มติดตั้ง ให้กดจุดสามจุดมุมขวาบนของ Chrome แล้วเลือก ติดตั้งแอป หรือ เพิ่มลงในหน้าจอหลัก</p>
-<p class="small">หมายเหตุ: เปลี่ยนค่าน้ำแล้ว รายการที่จดไว้เดิมยอดเงินไม่เปลี่ยน เปลี่ยนเฉพาะรายการที่จะจดใหม่ครับ</p>
-</div>
-</div>
 
-<canvas id="printCanvas" width="384" height="1200" style="display:none"></canvas>
-<script>
-const KEY=location.pathname.toLowerCase().includes('waterapp')?'waterapp_':'kokloy_';
-let customers=JSON.parse(localStorage.getItem(KEY+'customers')||'[]');
-let records=JSON.parse(localStorage.getItem(KEY+'records')||'[]');
-let SET=Object.assign({name:'บ้านโคกลอย',rate:5,min:5,villages:'3,6,9,10,13,14',sheetUrl:''},JSON.parse(localStorage.getItem(KEY+'settings')||'{}'));
-let device=null,ctrlChar=null,dataChar=null;
+    async function connectBLE() {
+      const status = document.getElementById('bleStatus');
+      if (!navigator.bluetooth) {
+        status.textContent = 'เบราว์เซอร์นี้ไม่รองรับ Web Bluetooth (แนะนำ Chrome บน Android)';
+        return;
+      }
+      try {
+        const device = await navigator.bluetooth.requestDevice({
+          acceptAllDevices: true,
+          optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb']
+        });
+        const server = await device.gatt.connect();
+        const service = await server.getPrimaryService('000018f0-0000-1000-8000-00805f9b34fb');
+        bleCharacteristic = await service.getCharacteristic('00002af1-0000-1000-8000-00805f9b34fb');
+        status.textContent = `เชื่อมต่อเครื่องพิมพ์แล้ว: ${device.name || 'Bluetooth Printer'}`;
+      } catch (e) {
+        status.textContent = 'ไม่สามารถเชื่อมต่อเครื่องพิมพ์บลูทูธได้';
+      }
+    }
 
-function applySettings(){document.getElementById('appTitle').textContent='💧 การประปา'+SET.name;document.title='การประปา'+SET.name;document.getElementById('appSub').textContent='อัตราค่าน้ำ '+SET.rate+' บาท / หน่วย • เครื่องพิมพ์ MXW-W5 (C15 PRO)';let rt=document.getElementById('reportTitle');if(rt)rt.textContent='รายงานส่งยอดประปา'+SET.name;
-let vs=String(SET.villages).split(',').map(x=>x.trim()).filter(Boolean);
-[['village',false],['nVillage',false],['filterVillage',true],['missVillage',true]].forEach(function(pair){let el=document.getElementById(pair[0]);if(!el)return;let cur=el.value;el.innerHTML=(pair[1]?'<option value="">ทุกหมู่</option>':'')+vs.map(v=>'<option>'+v+'</option>').join('');if(vs.includes(cur))el.value=cur;});
-document.getElementById('setName').value=SET.name;document.getElementById('setRate').value=SET.rate;document.getElementById('setMin').value=SET.min;document.getElementById('setVillages').value=SET.villages;document.getElementById('setSheetUrl').value=SET.sheetUrl||'';}
-function copySheetCode(){let t=document.getElementById('sheetCode');t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);else document.execCommand('copy');alert('คัดลอกโค้ดชีทแล้วครับ เอาไปวางใน Apps Script ได้เลย');}
-function saveSettings(){let name=document.getElementById('setName').value.trim();let rate=parseFloat(document.getElementById('setRate').value);let min=parseFloat(document.getElementById('setMin').value);let villages=document.getElementById('setVillages').value.trim();
-if(!name){alert('กรอกชื่อหมู่บ้านก่อนครับ');return;}if(isNaN(rate)||rate<0){alert('กรอกค่าน้ำหน่วยละก่อนครับ');return;}if(isNaN(min)||min<0)min=0;if(!villages){alert('กรอกหมู่ที่มีก่อนครับ เช่น 3,6,9');return;}
-let sheetUrl=document.getElementById('setSheetUrl').value.trim();if(sheetUrl&&!sheetUrl.includes('script.google.com')){alert('ลิงก์ชีทไม่ถูกครับ ต้องเป็นลิงก์ script.google.com ลงท้าย /exec');return;}SET={name:name,rate:rate,min:min,villages:villages,sheetUrl:sheetUrl,loginCode:SET.loginCode};localStorage.setItem(KEY+'settings',JSON.stringify(SET));applySettings();refreshCustomerSelect();calc();document.getElementById('setMsg').textContent='บันทึกแล้ว ✅ การประปา'+name+' ค่าน้ำหน่วยละ '+rate+' บาท ขั้นต่ำ '+min+' บาท';}
-function show(n,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById('p'+n).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');if(n==3)renderTable();if(n==2)renderCust();if(n==5)renderMissing();if(n==6)renderReport(false);}
-function todayStr(){let d=new Date();return d.toISOString().slice(0,10)}
-function fmtDate(dstr){if(!dstr)return'';let [y,m,d]=dstr.split('-');return d+'/'+m+'/'+(parseInt(y)+543)}
-function refreshCustomerSelect(){let v=document.getElementById('village').value;let list=customers.filter(c=>String(c.village)==String(v));let sel=document.getElementById('customer');sel.innerHTML=list.length?list.map(c=>`<option value="${customers.indexOf(c)}">${c.name} (${c.meter})</option>`).join(''):'<option value="">-- ยังไม่มีรายชื่อหมู่นี้ --</option>';let byMeter=list.slice().sort((a,b)=>String(a.meter).localeCompare(String(b.meter),undefined,{numeric:true}));let msel=document.getElementById('meter');msel.innerHTML=byMeter.length?byMeter.map(c=>`<option value="${customers.indexOf(c)}">${c.meter} - ${c.name}</option>`).join(''):'<option value="">-- ยังไม่มีเลขมิเตอร์หมู่นี้ --</option>';fillPrev();}
-function selectByMeter(){let m=document.getElementById('meter');if(m.value==='')return;document.getElementById('customer').value=m.value;fillPrev();}
-document.getElementById('village').onchange=refreshCustomerSelect;
-function fillPrev(){let sel=document.getElementById('customer');if(sel.value===''){document.getElementById('prev').value='';document.getElementById('meter').value='';calc();return}let c=customers[+sel.value];document.getElementById('meter').value=sel.value;document.getElementById('prev').value=c.prev!=null?c.prev:(c.start||0);calc();}
-function calc(){let p=parseFloat(document.getElementById('prev').value)||0;let cu=parseFloat(document.getElementById('curr').value)||0;let u=Math.max(0,cu-p);document.getElementById('units').textContent=u;document.getElementById('amount').textContent=Math.max(SET.min,u*SET.rate).toLocaleString();updatePreview();}
-function updatePreview(){let d=document.getElementById('dateInput').value||todayStr();let sel=document.getElementById('customer');let name=sel.selectedOptions[0]?sel.selectedOptions[0].textContent.split(' (')[0]:'-';let meter=(sel.value!==''&&customers[+sel.value])?customers[+sel.value].meter:'-';let v=document.getElementById('village').value;let p=document.getElementById('prev').value||0;let cu=document.getElementById('curr').value||0;let u=document.getElementById('units').textContent;let amt=document.getElementById('amount').textContent;
-document.getElementById('receiptPreview').textContent=`การประปาบ้านโคกลอย
-------------------------
-วันที่ ${fmtDate(d)}
-หมู่ ${v}  เลขมิเตอร์ ${meter}
-ชื่อ ${name}
-เลขครั้งก่อน ${p}
-เลขครั้งหลัง ${cu}
-หน่วยที่ใช้ ${u} หน่วย
-ค่าน้ำ ${SET.rate} บาท/หน่วย
-ยอดเงิน ${amt} บาท
-------------------------
-ขอบคุณครับ`;}
-function addCustomer(){let v=document.getElementById('nVillage').value,meter=document.getElementById('nMeter').value.trim(),name=document.getElementById('nName').value.trim(),start=parseFloat(document.getElementById('nStart').value)||0;if(!meter||!name){alert('กรอกเลขมิเตอร์และชื่อ');return}let sd=document.getElementById('nStartDate').value||todayStr();if(editingIndex!==null){customers[editingIndex]={village:v,meter,name,start,prev:start,lastDate:sd};}else{customers.push({village:v,meter,name,start,prev:start,lastDate:sd});}localStorage.setItem(KEY+'customers',JSON.stringify(customers));let wasEdit=(editingIndex!==null);document.getElementById('addMsg').textContent=(wasEdit?'แก้ไข ':'เพิ่ม ')+name+' แล้ว ✅';cancelEdit();document.getElementById('addMsg').textContent=(wasEdit?'แก้ไข ':'เพิ่ม ')+name+' แล้ว ✅';renderCust();refreshCustomerSelect();}
-let editingIndex=null;
-function renderCust(){document.getElementById('custCount').textContent=customers.length;document.getElementById('custList').innerHTML=customers.map((c,i)=>`หมู่ ${c.village} • ${c.name} (${c.meter}) • เลขก่อน ${c.prev} • วันที่จด ${c.lastDate?fmtDate(c.lastDate):''} <button onclick="editCust(${i})">✏️ แก้ไขข้อมูล</button>`).join('<br>')||'ยังไม่มี';}
-function editCust(i){let c=customers[i];editingIndex=i;document.getElementById('nVillage').value=String(c.village);document.getElementById('nMeter').value=c.meter||'';document.getElementById('nName').value=c.name||'';document.getElementById('nStart').value=(c.prev!=null?c.prev:(c.start||0));document.getElementById('nStartDate').value=c.lastDate||'';document.getElementById('custFormTitle').textContent='แก้ไขข้อมูล: '+c.name;document.getElementById('addCustBtn').textContent='💾 บันทึกทับข้อมูลเดิม';document.getElementById('cancelEditBtn').style.display='block';document.getElementById('addMsg').textContent='แก้ข้อมูลข้างบนได้เลย แล้วกดบันทึกทับข้อมูลเดิม';window.scrollTo(0,0);}
-function cancelEdit(){editingIndex=null;document.getElementById('custFormTitle').textContent='เพิ่มชื่อลูกบ้านล่วงหน้า';document.getElementById('addCustBtn').textContent='➕ เพิ่มรายชื่อ';document.getElementById('cancelEditBtn').style.display='none';document.getElementById('nMeter').value='';document.getElementById('nName').value='';document.getElementById('nStart').value='';document.getElementById('addMsg').textContent='';}
-function delCust(i){if(confirm('ลบรายชื่อนี้?')){customers.splice(i,1);localStorage.setItem(KEY+'customers',JSON.stringify(customers));renderCust();refreshCustomerSelect();}}
+    async function printOnly() {
+      const entry = saveOnly();
+      if (!entry) return;
+      const text = buildReceiptText(entry) + '\n\n\n';
+      if (bleCharacteristic) {
+        try {
+          const bytes = new TextEncoder().encode(text);
+          for (let i = 0; i < bytes.length; i += 100) {
+            await bleCharacteristic.writeValue(bytes.slice(i, i + 100));
+          }
+          return;
+        } catch (e) {}
+      }
+      window.print();
+    }
 
-let lastSavedRec=null,lastSavedKey='';
-function currentRec(){let sel=document.getElementById('customer');if(sel.value===''){alert('เลือกชื่อลูกบ้านก่อน');return null;}let cu=parseFloat(document.getElementById('curr').value);if(isNaN(cu)){alert('กรอกเลขครั้งหลัง');return null;}let c=customers[+sel.value];let p=parseFloat(document.getElementById('prev').value)||0;
- // ถ้าบันทึกไปแล้ว prev จะกลายเป็น curr ให้ใช้ใบที่บันทึกไว้
- if(lastSavedRec&&lastSavedRec.meter===c.meter&&lastSavedRec.curr===cu&&p===cu)return lastSavedRec;
- let u=Math.max(0,cu-p);let d=document.getElementById('dateInput').value||todayStr();
- return {date:d,prevDate:c.lastDate||'',village:document.getElementById('village').value,meter:c.meter,name:c.name,prev:p,curr:cu,units:u,amount:Math.max(SET.min,u*SET.rate)};}
-function saveOnly(){let rec=currentRec();if(!rec)return;let key=rec.meter+'|'+rec.date+'|'+rec.prev+'|'+rec.curr;
- if(key===lastSavedKey){alert('ใบนี้บันทึกไปแล้วครับ ไม่บันทึกซ้ำ');return;}
- let sel=document.getElementById('customer');let c=customers[+sel.value];
- records.push(rec);localStorage.setItem(KEY+'records',JSON.stringify(records));
- c.prev=rec.curr;c.lastDate=rec.date;localStorage.setItem(KEY+'customers',JSON.stringify(customers));autoBackupSilent();
- lastSavedRec=rec;lastSavedKey=key;
- document.getElementById('saveMsg').textContent='บันทึกแล้ว ✅ '+rec.name+' '+rec.units+' หน่วย '+rec.amount+' บาท (ยังไม่ได้พิมพ์ กดสั่งพิมพ์ได้เลย)';
- document.getElementById('prev').value=rec.curr;calc();renderCust();}
-function printOnly(){let rec=currentRec();if(!rec)return;printReceipt(rec);}
-function saveAndPrint(){let sel=document.getElementById('customer');if(sel.value===''){alert('เลือกชื่อลูกบ้านก่อน');return}let cu=parseFloat(document.getElementById('curr').value);if(isNaN(cu)){alert('กรอกเลขครั้งหลัง');return}let c=customers[+sel.value];let p=parseFloat(document.getElementById('prev').value)||0;let u=Math.max(0,cu-p);let amt=Math.max(SET.min,u*SET.rate);let d=document.getElementById('dateInput').value||todayStr();let rec={date:d,prevDate:c.lastDate||'',village:document.getElementById('village').value,meter:c.meter,name:c.name,prev:p,curr:cu,units:u,amount:amt};records.push(rec);localStorage.setItem(KEY+'records',JSON.stringify(records));
-// อัปเดตเป็นเลขครั้งก่อนสำหรับเดือนถัดไปทันที
-c.prev=cu;c.lastDate=d;localStorage.setItem(KEY+'customers',JSON.stringify(customers));autoBackupSilent();
-document.getElementById('prev').value=cu;document.getElementById('curr').value='';calc();alert('บันทึกแล้ว ✅ เลขครั้งก่อนอัปเดตเป็น '+cu+' แล้ว');printReceipt(rec);}
+    function addCustomer() {
+      const moo = document.getElementById('villageCust').value;
+      const meter = document.getElementById('inMeter').value.trim();
+      const name = document.getElementById('inName').value.trim();
+      const start = Number(document.getElementById('inStart').value) || 0;
+      const startDate = document.getElementById('inStartDate').value || todayISO();
+      const msg = document.getElementById('addMsg');
 
-function renderMissing(){let ms=document.getElementById('missMonth');if(!ms.options.length){let opts=[];let d=new Date();for(let i=0;i<6;i++){let x=new Date(d.getFullYear(),d.getMonth()-i,1);let v=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0');opts.push(v);}records.forEach(r=>{let v=(r.date||'').slice(0,7);if(v&&!opts.includes(v))opts.push(v);});opts.sort().reverse();ms.innerHTML=opts.map(v=>{let a=v.split('-');return `<option value="${v}">${thaiMonth(a[1])} ${parseInt(a[0])+543}</option>`}).join('');ms.value=opts[0];}
-let mo=ms.value;let f=document.getElementById('missVillage').value;
-let doneMeters=new Set(records.filter(r=>(r.date||'').slice(0,7)==mo).map(r=>String(r.meter)));
-let all=customers.filter(c=>!f||String(c.village)==f);
-let miss=all.filter(c=>!doneMeters.has(String(c.meter))).sort((a,b)=>(+a.village)-(+b.village)||String(a.meter).localeCompare(String(b.meter),undefined,{numeric:true}));
-document.getElementById('missTotal').textContent=all.length;
-document.getElementById('missDone').textContent=all.length-miss.length;
-document.getElementById('missLeft').textContent=miss.length;
-document.getElementById('missMsg').textContent=miss.length?('เหลืออีก '+miss.length+' รายที่ยังไม่จดในเดือนนี้'):'🎉 จดครบทุกคนในหมู่ที่เลือกแล้ว';
-document.getElementById('missList').innerHTML=miss.map(c=>`<button class="btn gray" style="text-align:left" onclick="goRecord(${customers.indexOf(c)})">หมู่ ${c.village} • ${c.meter} • ${c.name}<br><span class="small">เลขก่อน ${c.prev!=null?c.prev:''} — กดเพื่อไปจดเลขหลัง</span></button>`).join('')||'<p class="small">ไม่มีรายชื่อตกหล่นครับ</p>';}
-function goRecord(i){let c=customers[i];document.getElementById('village').value=String(c.village);refreshCustomerSelect();document.getElementById('customer').value=String(i);document.getElementById('meter').value=String(i);fillPrev();show(1,document.querySelectorAll('nav button')[0]);window.scrollTo(0,0);let cur=document.getElementById('curr');if(cur){cur.value='';calc();cur.focus();}}
+      if (!meter || !name) {
+        msg.textContent = 'กรุณากรอกเลขมิเตอร์และชื่อผู้ใช้น้ำ';
+        return;
+      }
 
-function rMonthLabel(v){let a=v.split('-');return thaiMonth(a[1])+' '+(parseInt(a[0])+543);}
-function renderReport(force){let ms=document.getElementById('rMonth');
-if(!ms.options.length){let opts=[];let d=new Date();for(let i=-1;i<12;i++){let x=new Date(d.getFullYear(),d.getMonth()-i,1);opts.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'));}records.forEach(r=>{let v=(r.date||'').slice(0,7);if(v&&!opts.includes(v))opts.push(v);});opts.sort().reverse();ms.innerHTML=opts.map(v=>`<option value="${v}">${rMonthLabel(v)}</option>`).join('');let cur=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');ms.value=opts.includes(cur)?cur:opts[0];}
-let mo=ms.value;let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY+'report_'+mo)||'null');}catch(e){}
-let rows;
-if(saved&&saved.rows&&!force){rows=saved.v==2?saved.rows:saved.rows.map(r=>[r[0],r[2],'']);document.getElementById('rReal').value=saved.real||'';document.getElementById('rDebt').value=saved.debt||'';}
-else{let villages=[...new Set(customers.map(c=>String(c.village)).concat(records.filter(r=>(r.date||'').slice(0,7)==mo).map(r=>String(r.village))))].sort((a,b)=>(+a)-(+b));
-let oldDeduct={};if(saved&&saved.v==2)saved.rows.forEach(r=>oldDeduct[String(r[0])]=r[2]);
-rows=villages.map(v=>{let list=records.filter(r=>(r.date||'').slice(0,7)==mo&&String(r.village)==v);return[v,list.reduce((t,r)=>t+(+r.amount||0),0),oldDeduct[v]||''];});
-if(!rows.length)rows=[['',0,'']];
-if(saved){document.getElementById('rReal').value=saved.real||'';document.getElementById('rDebt').value=saved.debt||'';}}
-document.getElementById('rBody').innerHTML='';
-rows.forEach(r=>rAddRow(r[0],r[1],r[2]));
-rCalc();rSave();}
-function rAddRow(moo,money,deduct){let r=document.getElementById('rBody').insertRow();r.innerHTML=`<td><input placeholder="หมู่" value="${moo!=null?moo:''}" oninput="rSave()"></td><td><input type="number" inputmode="numeric" value="${money!=null?money:''}" oninput="rCalc();rSave()"></td><td><input type="number" inputmode="numeric" placeholder="กรอกเอง" value="${deduct!=null?deduct:''}" oninput="rCalc();rSave()"></td><td class="rRemain" style="font-size:18px;font-weight:700">0</td>`;}
-function rRows(){let a=[];document.querySelectorAll('#rBody tr').forEach(r=>{let moo=r.cells[0].firstChild.value.trim(),money=r.cells[1].firstChild.value,deduct=r.cells[2].firstChild.value;if(moo||money||deduct)a.push([moo,(+money||0),(+deduct||0),(+money||0)-(+deduct||0)]);});return a;}
-function rCalc(){let tmoney=0,tdeduct=0;document.querySelectorAll('#rBody tr').forEach(r=>{let money=+r.cells[1].firstChild.value||0,deduct=+r.cells[2].firstChild.value||0;tmoney+=money;tdeduct+=deduct;r.cells[3].textContent=(money-deduct).toLocaleString();});document.getElementById('rTmoney').textContent=tmoney.toLocaleString();document.getElementById('rTdeduct').textContent=tdeduct.toLocaleString();document.getElementById('rTremain').textContent=(tmoney-tdeduct).toLocaleString();return{tmoney,tdeduct,tremain:tmoney-tdeduct};}
-function rSave(){let ms=document.getElementById('rMonth');if(!ms.value)return;let rows=[];document.querySelectorAll('#rBody tr').forEach(r=>rows.push([r.cells[0].firstChild.value,r.cells[1].firstChild.value,r.cells[2].firstChild.value]));localStorage.setItem(KEY+'report_'+ms.value,JSON.stringify({v:2,rows:rows,real:document.getElementById('rReal').value,debt:document.getElementById('rDebt').value}));}
-function rSendLine(){let{tmoney,tdeduct,tremain}=rCalc();let month=rMonthLabel(document.getElementById('rMonth').value);let lines=['รายงานส่งยอดประปา'+SET.name,'ประจำเดือน '+month,'','หมู่ที่ | จำนวนเงิน | หักกรรมการ | คงเหลือ'];rRows().forEach(x=>lines.push(x[0]+' | '+x[1].toLocaleString()+' | '+x[2].toLocaleString()+' | '+x[3].toLocaleString()+' บาท'));lines.push('','รวมจำนวนเงิน '+tmoney.toLocaleString()+' บาท','รวมหักกรรมการ '+tdeduct.toLocaleString()+' บาท','รวมคงเหลือ '+tremain.toLocaleString()+' บาท','ยอดส่งจริงหลังหักค่าแรง '+(+document.getElementById('rReal').value||0).toLocaleString()+' บาท','ยอดค้างจ่ายเดือนนี้ '+(+document.getElementById('rDebt').value||0).toLocaleString()+' บาท');location.href='https://line.me/R/msg/text/?'+encodeURIComponent(lines.join('\n'));}
-function rMakeCanvas(){let rows=rRows();let{tmoney,tdeduct,tremain}=rCalc();let month=rMonthLabel(document.getElementById('rMonth').value);
-let W=900,rowH=64,H=230+(rows.length+2)*rowH+190;let cv=document.createElement('canvas');cv.width=W;cv.height=H;let c=cv.getContext('2d');
-c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#000';c.textAlign='center';
-c.font='900 38px sans-serif';c.fillText('รายงานส่งยอดประปา'+SET.name,W/2,60);
-c.font='700 32px sans-serif';c.fillText('ประจำเดือน '+month,W/2,115);
-let x=[40,190,420,650,860],y=150;
-function drawRow(vals,bg,bold){c.fillStyle=bg;c.fillRect(x[0],y,x[4]-x[0],rowH);c.strokeStyle='#333';c.lineWidth=2;for(let i=0;i<4;i++)c.strokeRect(x[i],y,x[i+1]-x[i],rowH);c.fillStyle='#000';c.font=(bold?'900':'700')+' 27px sans-serif';vals.forEach((v,i)=>c.fillText(v,(x[i]+x[i+1])/2,y+42));y+=rowH;}
-drawRow(['หมู่ที่','จำนวนเงิน','หักกรรมการ','คงเหลือ'],'#e8f3ff',true);
-rows.forEach(r=>drawRow([r[0],r[1].toLocaleString(),r[2].toLocaleString(),r[3].toLocaleString()],'#ffffff',false));
-drawRow(['รวมยอด',tmoney.toLocaleString(),tdeduct.toLocaleString(),tremain.toLocaleString()],'#fff3cd',true);
-c.fillStyle='#000';c.font='900 30px sans-serif';c.textAlign='left';
-c.fillText('ยอดส่งจริงหลังหักค่าแรง',50,y+55);c.textAlign='right';c.fillText((+document.getElementById('rReal').value||0).toLocaleString()+' บาท',850,y+55);
-c.textAlign='left';c.fillText('ยอดค้างจ่ายเดือนนี้',50,y+120);c.textAlign='right';c.fillText((+document.getElementById('rDebt').value||0).toLocaleString()+' บาท',850,y+120);
-return{cv:cv,month:month};}
-function rSaveImage(){let o=rMakeCanvas();let a=document.createElement('a');a.download='รายงานส่งยอดประปา-'+o.month+'.png';a.href=o.cv.toDataURL('image/png');a.click();}
-async function rShareLine(){let o=rMakeCanvas();o.cv.toBlob(async function(blob){let file=new File([blob],'รายงานส่งยอดประปา-'+o.month+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'รายงานส่งยอดประปา'+SET.name});}catch(e){}}else{let a=document.createElement('a');a.download=file.name;a.href=URL.createObjectURL(blob);a.click();alert('เครื่องนี้แชร์ภาพตรงไม่ได้ บันทึกภาพให้แล้ว เปิดไลน์แล้วแนบภาพนี้ส่งได้เลยครับ');}},'image/png');}
-function renderTable(){let months=[...new Set(records.map(r=>r.date.slice(0,7)))].sort().reverse();let ms=document.getElementById('filterMonth');if(ms){let cur=ms.value;ms.innerHTML='<option value="">ทุกเดือน</option>'+months.map(m=>{let [yy,mm]=m.split('-');return `<option value="${m}">${thaiMonth(mm)} ${parseInt(yy)+543}</option>`}).join('');ms.value=cur;}let mo=ms?ms.value:'';let f=document.getElementById('filterVillage').value;let list=records.filter(r=>(!f||String(r.village)==f)&&(!mo||r.date.slice(0,7)==mo));let tc=list.length,tu=list.reduce((s,r)=>s+r.units,0),tm=list.reduce((s,r)=>s+r.amount,0);document.getElementById('sCount').textContent=tc;document.getElementById('sUnits').textContent=tu;document.getElementById('sMoney').textContent=tm.toLocaleString();document.getElementById('tbody').innerHTML=list.map((r,i)=>`<tr><td>${fmtDate(r.date)}</td><td>${r.village}</td><td>${r.name}<br><span class="small">${r.meter}</span></td><td>${r.prev}-${r.curr}</td><td>${r.units}</td><td>${r.amount}</td><td><button onclick="reprint(${records.indexOf(r)})">🖨️</button> <button onclick="deleteRecord(${records.indexOf(r)})" style="background:#dc2626;color:#fff;border:0;border-radius:6px;padding:5px 8px;font-weight:700">ลบ</button></td></tr>`).join('')||'<tr><td colspan=7>ยังไม่มีข้อมูล</td></tr>';}
-function reprint(i){printReceipt(records[i]);}
-async function shareLineSummary(){
- let mo=document.getElementById('filterMonth').value;
- let f=document.getElementById('filterVillage').value;
- let list=records.filter(r=>(!f||String(r.village)==f)&&(!mo||r.date.slice(0,7)==mo));
- if(!list.length){alert('ยังไม่มีข้อมูลในเดือน/หมู่ที่เลือก');return;}
- list=[...list].sort((a,b)=>(+a.village)-(+b.village)||a.name.localeCompare(b.name,'th'));
- let villages=[...new Set(list.map(r=>String(r.village)))];
- const W=1080, rowH=52, headH=56, secH=58;
- let H=210;
- villages.forEach(v=>{let n=list.filter(r=>String(r.village)==v).length; H+=secH+headH+n*rowH+rowH+18;});
- H+=120;
- let cv=document.createElement('canvas'); cv.width=W; cv.height=H;
- let x=cv.getContext('2d');
- x.fillStyle='#ffffff'; x.fillRect(0,0,W,H);
- x.fillStyle='#0b6b3a'; x.fillRect(0,0,W,150);
- x.fillStyle='#fff'; x.textAlign='center';
- x.font='900 44px sans-serif'; x.fillText('💧 การประปา'+SET.name,W/2,62);
- let title=mo?('ประจำเดือน '+thaiMonth(mo.slice(5,7))+' '+(parseInt(mo.slice(0,4))+543)):'รายงานค่าน้ำทุกเดือน';
- if(f) title+='  •  หมู่ '+f;
- x.font='700 34px sans-serif'; x.fillText(title,W/2,115);
- let cols=[{t:'วันที่',w:150},{t:'ชื่อ',w:300},{t:'เลขมิเตอร์',w:140},{t:'ก่อน-หลัง',w:180},{t:'หน่วย',w:110},{t:'เงิน (บาท)',w:160}];
- // total width 1040, margin 20
- let y=175, grandU=0, grandM=0;
- villages.forEach(v=>{
-   let rows=list.filter(r=>String(r.village)==v);
-   x.fillStyle='#e8f5ee'; x.fillRect(20,y,W-40,secH);
-   x.fillStyle='#0b6b3a'; x.textAlign='left'; x.font='900 34px sans-serif';
-   x.fillText('หมู่ '+v+'  ('+rows.length+' ราย)',36,y+40);
-   y+=secH;
-   // header
-   let cx=20; x.font='900 26px sans-serif';
-   cols.forEach(c=>{x.fillStyle='#0b6b3a';x.fillRect(cx,y,c.w,headH);x.fillStyle='#fff';x.textAlign='center';x.fillText(c.t,cx+c.w/2,y+37);cx+=c.w;});
-   y+=headH;
-   let su=0, sm=0;
-   rows.forEach((r,i)=>{
-     su+=r.units; sm+=r.amount;
-     x.fillStyle=i%2?'#f7f7f7':'#ffffff'; x.fillRect(20,y,W-40,rowH);
-     x.strokeStyle='#dddddd'; x.strokeRect(20,y,W-40,rowH);
-     let vals=[fmtDate(r.date),r.name,String(r.meter),r.prev+'-'+r.curr,String(r.units),String(r.amount)];
-     cx=20; x.fillStyle='#111'; x.font='600 26px sans-serif';
-     vals.forEach((val,j)=>{x.textAlign=j==1?'left':'center'; let tx=j==1?cx+12:cx+cols[j].w/2;
-       let txt=val; while(x.measureText(txt).width>cols[j].w-16 && txt.length>3) txt=txt.slice(0,-1);
-       x.fillText(txt,tx,y+35); cx+=cols[j].w;});
-     y+=rowH;
-   });
-   grandU+=su; grandM+=sm;
-   x.fillStyle='#fff3cd'; x.fillRect(20,y,W-40,rowH); x.strokeStyle='#dddddd'; x.strokeRect(20,y,W-40,rowH);
-   x.fillStyle='#111'; x.font='900 28px sans-serif'; x.textAlign='right';
-   x.fillText('รวมหมู่ '+v,20+150+300+140+180-12,y+36);
-   x.textAlign='center';
-   x.fillText(String(su),20+150+300+140+180+55,y+36);
-   x.fillText(sm.toLocaleString(),20+150+300+140+180+110+80,y+36);
-   y+=rowH+18;
- });
- x.fillStyle='#0b6b3a'; x.fillRect(20,y,W-40,84);
- x.fillStyle='#fff'; x.textAlign='center'; x.font='900 36px sans-serif';
- x.fillText('ยอดรวมทั้งหมด  '+list.length+' ราย  •  '+grandU+' หน่วย  •  '+grandM.toLocaleString()+' บาท',W/2,y+55);
- cv.toBlob(async blob=>{
-   let file=new File([blob],'ตารางค่าน้ำโคกลอย.png',{type:'image/png'});
-   if(navigator.canShare && navigator.canShare({files:[file]})){
-     try{await navigator.share({files:[file],title:'ตารางค่าน้ำประปาบ้านโคกลอย'});return;}catch(e){if(e.name==='AbortError')return;}
-   }
-   let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ตารางค่าน้ำโคกลอย.png'; a.click();
-   alert('บันทึกรูปตารางแล้ว ✅ เปิด LINE แล้วเลือกรูปนี้ส่งได้เลย');
- },'image/png');
-}
-function deleteRecord(i){let r=records[i];if(!r)return;if(!confirm('ลบรายการนี้ใช่ไหม?\n\n'+r.name+' หมู่ '+r.village+'\nวันที่ '+fmtDate(r.date)+'  '+r.prev+'-'+r.curr+' = '+r.units+' หน่วย  '+r.amount+' บาท\n\nลบแล้วกู้คืนรายการนี้ไม่ได้'))return;records.splice(i,1);localStorage.setItem(KEY+'records',JSON.stringify(records));if(typeof autoBackupSilent==='function')autoBackupSilent();renderTable();if(typeof fillPrev==='function')fillPrev();alert('ลบแล้ว ✅');}
-function shareOne(i){let r=records[i];let txt=`💧 ใบเสร็จค่าน้ำ${SET.name}\nวันที่ ${fmtDate(r.date)} หมู่ ${r.village}\n${r.name} (${r.meter})\nก่อน ${r.prev} หลัง ${r.curr} = ${r.units} หน่วย\nยอด ${r.amount} บาท`;window.open('https://line.me/R/msg/text/?'+encodeURIComponent(txt),'_blank');}
-function shareLineOne(){let sel=document.getElementById('customer');let name=sel.selectedOptions[0]?sel.selectedOptions[0].textContent:'-';let txt=`💧 ใบเสร็จค่าน้ำ${SET.name}\nวันที่ ${fmtDate(document.getElementById('dateInput').value||todayStr())} หมู่ ${document.getElementById('village').value}\n${name}\nก่อน ${document.getElementById('prev').value} หลัง ${document.getElementById('curr').value} = ${document.getElementById('units').textContent} หน่วย\nยอด ${document.getElementById('amount').textContent} บาท`;window.open('https://line.me/R/msg/text/?'+encodeURIComponent(txt),'_blank');}
+      const list = loadJson(CUST_KEY, []);
+      if (editingCustId) {
+        const idx = list.findIndex(c => c.id === editingCustId);
+        if (idx >= 0) list[idx] = { ...list[idx], moo, meter, name, start, startDate };
+        editingCustId = null;
+        document.getElementById('custFormTitle').textContent = 'เพิ่มผู้ใช้น้ำใหม่';
+        document.getElementById('addCustBtn').textContent = 'เพิ่มผู้ใช้น้ำ';
+        document.getElementById('cancelEditBtn').style.display = 'none';
+        msg.textContent = 'แก้ไขข้อมูลผู้ใช้น้ำเรียบร้อย';
+      } else {
+        list.push({ id: 'C' + Date.now(), moo, meter, name, start, startDate });
+        msg.textContent = 'เพิ่มผู้ใช้น้ำเรียบร้อย';
+      }
 
-function sheetUrl(){return (SET.sheetUrl||"").trim()||DEFAULT_SHEET_URL;} const DEFAULT_SHEET_URL="https://script.google.com/macros/s/AKfycbw8QExoCYTo38ZlDDSDfWpFWKJO9c70S4KiWST66KubTGGdspOe27FUoFXjY3T6TNT8aQ/exec";
-function showBackupTime(){let e=document.getElementById('lastBackup');if(e)e.textContent=localStorage.getItem(KEY+'last_backup')||'ยังไม่เคยสำรอง';}
-function autoBackupSilent(){try{localStorage.setItem(KEY+'auto_backup',JSON.stringify({customers:customers,records:records,savedAt:new Date().toISOString()}));}catch(e){}}
-function exportBackup(){let data={customers:customers,records:records,savedAt:new Date().toISOString()};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='kokloy-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();localStorage.setItem(KEY+'last_backup',new Date().toLocaleString('th-TH'));showBackupTime();}
-function importBackup(ev){let f=ev.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=function(){try{let d=JSON.parse(rd.result);if(!d.customers&&!d.records)throw 0;if(!confirm('กู้คืนข้อมูลจากไฟล์นี้? ข้อมูลปัจจุบันจะถูกแทนที่'))return;customers=d.customers||[];records=d.records||[];localStorage.setItem(KEY+'customers',JSON.stringify(customers));localStorage.setItem(KEY+'records',JSON.stringify(records));autoBackupSilent();refreshCustomerSelect();renderCust();renderTable();alert('กู้คืนสำเร็จ ✅');}catch(e){alert('ไฟล์สำรองไม่ถูกต้อง');}};rd.readAsText(f);ev.target.value='';}
-function restoreAutoBackup(){let d=JSON.parse(localStorage.getItem(KEY+'auto_backup')||'null');if(!d){alert('ยังไม่มีสำรองอัตโนมัติ');return;}if(!confirm('กู้คืนจากสำรองอัตโนมัติล่าสุดในเครื่อง?'))return;customers=d.customers||[];records=d.records||[];localStorage.setItem(KEY+'customers',JSON.stringify(customers));localStorage.setItem(KEY+'records',JSON.stringify(records));refreshCustomerSelect();renderCust();renderTable();alert('กู้คืนสำเร็จ ✅');}
-function restoreFromSheet(){
- let m=document.getElementById('sheetMsg');
- if(m)m.textContent='กำลังดึงข้อมูลจากชีต... รอสักครู่';
- let cb='kokloyCb'+Date.now();
- let sc=document.createElement('script');
- let timer=setTimeout(function(){cleanup();if(m)m.textContent='ดึงจากชีตไม่สำเร็จ ❌ เช็กอินเทอร์เน็ตแล้วลองใหม่';},30000);
- function cleanup(){clearTimeout(timer);delete window[cb];if(sc.parentNode)sc.parentNode.removeChild(sc);}
- window[cb]=function(d){
-   cleanup();
-   try{
-     if(!d||!d.ok)throw new Error((d&&d.error)||'ชีตไม่ส่งข้อมูลกลับ');
-     if(!(d.customers||[]).length && !(d.records||[]).length){if(m)m.textContent='ในชีตยังไม่มีข้อมูล ไม่ได้กู้คืน ข้อมูลในแอปยังอยู่ครบ';alert('ในชีตยังไม่มีข้อมูลครับ\nไม่ได้กู้คืน ข้อมูลในแอปยังอยู่ครบ');return;}
-     if(!confirm('ในชีตมีข้อมูล:\nลูกบ้าน '+(d.customers||[]).length+' ราย\nรายการจด '+(d.records||[]).length+' รายการ\n\nกดตกลง = เอาชุดนี้มาแทนข้อมูลในแอปตอนนี้\nกดยกเลิก = ไม่ทำอะไร ข้อมูลเดิมอยู่ครบ')){if(m)m.textContent='ยกเลิกการกู้คืน ข้อมูลในแอปยังอยู่ครบ';return;}
-     customers=(d.customers||[]).map(function(c){return {village:String(c.village),name:c.name,meter:String(c.meter),start:parseFloat(c.prev)||0,prev:parseFloat(c.prev)||0,lastDate:c.lastDate||''};});
-     records=(d.records||[]).map(function(r){return {date:r.date,prevDate:'',village:String(r.village),name:r.name,meter:String(r.meter),prev:parseFloat(r.prev)||0,curr:parseFloat(r.curr)||0,units:parseFloat(r.units)||0,amount:parseFloat(r.amount)||0};});
-     localStorage.setItem(KEY+'customers',JSON.stringify(customers));
-     localStorage.setItem(KEY+'records',JSON.stringify(records));
-     autoBackupSilent();refreshCustomerSelect();renderCust();renderTable();
-     if(m)m.textContent='กู้คืนจากชีตสำเร็จ ✅ ลูกบ้าน '+customers.length+' ราย • รายการจด '+records.length+' รายการ';
-     alert('กู้คืนจากชีตสำเร็จ ✅\nลูกบ้าน '+customers.length+' ราย\nรายการจด '+records.length+' รายการ');
-   }catch(e){if(m)m.textContent='กู้คืนไม่สำเร็จ ❌ '+e.message;alert('กู้คืนไม่สำเร็จ: '+e.message);}
- };
- sc.onerror=function(){cleanup();if(m)m.textContent='ดึงจากชีตไม่สำเร็จ ❌ เช็กอินเทอร์เน็ตแล้วลองใหม่';};
- sc.src=sheetUrl()+'?action=restore&callback='+cb+'&t='+Date.now();
- document.body.appendChild(sc);
-}
-function backupToSheet(){let m=document.getElementById('sheetMsg');if(m)m.textContent='กำลังส่งไปชีต... รอสักครู่';let data={customers:customers,records:records,settings:SET,savedAt:new Date().toLocaleString('th-TH')};fetch(sheetUrl(),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)}).then(function(){if(m)m.textContent='ส่งไปชีตแล้ว ✅ '+new Date().toLocaleString('th-TH');localStorage.setItem(KEY+'last_backup',new Date().toLocaleString('th-TH'));showBackupTime();}).catch(function(e){if(m)m.textContent='ส่งไม่สำเร็จ: '+e.message;});}
-function exportCSV(){let csv='date,village,name,meter,prev,curr,units,amount\n'+records.map(r=>[r.date,r.village,r.name,r.meter,r.prev,r.curr,r.units,r.amount].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='kokloy.csv';a.click();}
-// ---- BLE MXW-W5 ----
-function crc8(data){let crc=0;for(let b of data){crc^=b;for(let i=0;i<8;i++){crc=(crc&0x80)?((crc<<1)^0x07)&0xFF:(crc<<1)&0xFF;}}return crc;}
-function frame(cmd,payload){let f=[0x22,0x21,cmd,...payload];while(f.length<8)f.push(0x00);f.push(crc8(f.slice(0,8)));return new Uint8Array(f);}
-// ---- BLE MXW-W5 (C15 PRO) v11 ตามไลบรารี mxw01-thermal-printer ----
-let notifyChar=null, lastNotify=null;let isPrinting=false;function lockPrint(){if(isPrinting){alert('กำลังพิมพ์อยู่ รอให้จบก่อน อย่ากดซ้ำ');return false;}isPrinting=true;return true;}function unlockPrint(){isPrinting=false;}
-function setPrintStatus(msg,isError){let el=document.getElementById('printStatus');if(el){el.textContent=msg||'';el.style.color=isError?'#d00':'#0b6b3a';el.style.fontWeight=isError?'700':'400';}}
-function sleep(ms){return new Promise(x=>setTimeout(x,ms));}
-async function writeChar(ch,v){if(!ch)throw new Error('ไม่มี characteristic');if(ch.properties.writeWithoutResponse){await ch.writeValueWithoutResponse(v);}else{await ch.writeValueWithResponse(v);}}
-async function connectBLE(){try{setPrintStatus('');device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['0000ae30-0000-1000-8000-00805f9b34fb']});let g=await device.gatt.connect();let sv=await g.getPrimaryService('0000ae30-0000-1000-8000-00805f9b34fb');ctrlChar=await sv.getCharacteristic('0000ae01-0000-1000-8000-00805f9b34fb');notifyChar=await sv.getCharacteristic('0000ae02-0000-1000-8000-00805f9b34fb');dataChar=await sv.getCharacteristic('0000ae03-0000-1000-8000-00805f9b34fb');await notifyChar.startNotifications();notifyChar.addEventListener('characteristicvaluechanged',e=>{lastNotify=new Uint8Array(e.target.value.buffer);setPrintStatus('เครื่องตอบกลับ: '+Array.from(lastNotify).map(x=>x.toString(16).padStart(2,'0')).join(' '));});document.getElementById('bleStatus').textContent='สถานะ: เชื่อมต่อแล้ว ✅ '+(device.name||'')+' [AE01 / AE02 / AE03]';setPrintStatus('เชื่อมต่อสำเร็จ พร้อมพิมพ์');}catch(e){setPrintStatus('เชื่อมต่อไม่สำเร็จ: '+e.message,true);alert('เชื่อมต่อไม่สำเร็จ: '+e.message)}}
-async function connectPrinter(){return connectBLE();}
-async function disconnectBLE(){try{if(device&&device.gatt.connected)device.gatt.disconnect();}catch(e){}ctrlChar=dataChar=notifyChar=null;document.getElementById('bleStatus').textContent='สถานะ: ยังไม่เชื่อมต่อ';setPrintStatus('');}
-function thaiMonth(m){return ['','มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'][parseInt(m)]||'';}
-function prevDateOf(r){if(r.prevDate)return r.prevDate;let d=new Date(r.date+'T00:00:00');d.setMonth(d.getMonth()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function drawReceiptToCanvas(r){let c=document.getElementById('printCanvas');c.width=384;c.height=1200;let ctx=c.getContext('2d');let W=384;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,1200);ctx.fillStyle='#000';let GAP=26;let y=203;let topY=y;function line(txt){ctx.font='900 21px sans-serif';ctx.textAlign='left';ctx.fillText(txt,16,y);ctx.fillText(txt,17,y);y+=26+GAP;}function center(txt,sz){ctx.font='900 '+(sz||22)+'px sans-serif';ctx.textAlign='center';ctx.fillText(txt,W/2,y);ctx.fillText(txt,W/2+1,y);y+=26+GAP;}function right(txt,sz){ctx.font='900 '+(sz||21)+'px sans-serif';ctx.textAlign='right';ctx.fillText(txt,W-16,y);ctx.fillText(txt,W-16+1,y);y+=26+GAP;}function sep(){ctx.fillRect(16,y,W-32,2);y+=10+GAP;}
-center('การประปา'+SET.name);let dm=r.date.split('-');center('ประจำเดือน '+thaiMonth(dm[1])+' '+(parseInt(dm[0])+543));sep();
-line('ชื่อ '+r.name+'  (หมู่ '+r.village+')');sep();
-right('หมายเลขมิเตอร์ '+r.meter);sep();
-line('เลขจดครั้งก่อน ('+fmtDate(prevDateOf(r))+')');right(String(r.prev),23);sep();
-line('เลขจดครั้งหลัง ('+fmtDate(r.date)+')');right(String(r.curr),23);sep();
-line('ค่าน้ำ '+SET.rate+' บาทต่อหน่วย');
-ctx.font='900 21px sans-serif';ctx.textAlign='left';ctx.fillText('จำนวนหน่วย',16,y+6);ctx.fillText('จำนวนหน่วย',17,y+6);ctx.font='900 32px sans-serif';ctx.textAlign='right';ctx.fillText(r.units+' หน่วย',W-16,y);ctx.fillText(r.units+' หน่วย',W-16+1,y);y+=34+GAP;
-ctx.font='900 21px sans-serif';ctx.textAlign='left';ctx.fillText('จำนวนเงิน',16,y+6);ctx.fillText('จำนวนเงิน',17,y+6);ctx.font='900 32px sans-serif';ctx.textAlign='right';ctx.fillText(r.amount+' บาท',W-16,y);ctx.fillText(r.amount+' บาท',W-16+1,y);y+=34+GAP;sep();
-right('นายสุระศักดิ์ นามไพร  ผู้รับเงิน');ctx.font='900 19px sans-serif';ctx.textAlign='center';ctx.fillText('กรุณาเก็บไว้เป็นหลักฐาน',W/2,y);ctx.fillText('กรุณาเก็บไว้เป็นหลักฐาน',W/2+1,y);y+=26+GAP;
-let bottomY=y+10;ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.strokeRect(8,topY-30,W-16,bottomY-(topY-30));return bottomY+40;}
-async function buildReceiptImage(){let sel=document.getElementById('customer');if(sel.value===''){alert('เลือกชื่อลูกบ้านก่อน');return null}let c=customers[+sel.value];let d=document.getElementById('dateInput').value||todayStr();let rec={date:d,village:document.getElementById('village').value,meter:c.meter,name:c.name,prev:parseFloat(document.getElementById('prev').value)||0,curr:parseFloat(document.getElementById('curr').value)||0,units:parseFloat(document.getElementById('units').textContent)||0,amount:parseFloat(document.getElementById('amount').textContent)||0};let h=drawReceiptToCanvas(rec);let canvas=document.getElementById('printCanvas');let tmp=document.createElement('canvas');tmp.width=384;tmp.height=h;tmp.getContext('2d').drawImage(canvas,0,0);return {tmp,c,rec};}
-async function saveReceiptImage(){let r=await buildReceiptImage();if(!r){unlockPrint();return;}let a=document.createElement('a');a.href=r.tmp.toDataURL('image/png');a.download='receipt-'+r.c.name+'.png';a.click();alert('บันทึกรูปใบเสร็จแล้ว ✅ เปิด เครื่องพิมพ์ > เมนูรูปภาพ แล้วเลือกรูปนี้');}
-async function printImageDirect(){if(!dataChar||!ctrlChar||!notifyChar){setPrintStatus('ยังไม่เชื่อมต่อเครื่องพิมพ์ - กดเชื่อมต่อก่อน',true);alert('ยังไม่เชื่อมต่อเครื่องพิมพ์');return}if(!lockPrint())return;try{let r=await buildReceiptImage();if(!r){unlockPrint();return;}let canvas=r.tmp;let ctx=canvas.getContext('2d');let w=canvas.width,h=canvas.height;let img=ctx.getImageData(0,0,w,h);setPrintStatus('บันทึกภาพใบเสร็จแล้ว กำลังปลุกหัวพิมพ์... (A1)');await writeChar(ctrlChar,new Uint8Array([0x22,0x21,0xA1,0x00,0x01,0x00,0x00,0x00,0xFF]));await sleep(100);setPrintStatus('กำลังตั้งความเข้ม... (A2)');await writeChar(ctrlChar,new Uint8Array([0x22,0x21,0xA2,0x00,0x01,0x00,0x65,crc8([0x65]),0xFF]));await sleep(100);let hL=h&0xFF,hH=(h>>8)&0xFF;setPrintStatus('กำลังเริ่มพิมพ์รูป... (A9 สูง '+h+' จุด)');await writeChar(ctrlChar,new Uint8Array([0x22,0x21,0xA9,0x00,0x04,0x00,hL,hH,0x30,0x00,crc8([hL,hH,0x30,0x00]),0xFF]));await sleep(300);for(let yy=0;yy<h;yy++){let row=new Uint8Array(48);for(let xx=0;xx<384;xx++){let idx=(yy*384+xx)*4;let gray=(img.data[idx]+img.data[idx+1]+img.data[idx+2])/3;if(gray<128)row[Math.floor(xx/8)]|=(1<<(xx%8));}if(dataChar.properties.writeWithoutResponse){await dataChar.writeValueWithoutResponse(row);}else{await dataChar.writeValueWithResponse(row);}await sleep(20);if(yy%50===0||yy===h-1)setPrintStatus('กำลังส่งภาพ '+Math.round((yy+1)/h*100)+'%... ('+(yy+1)+'/'+h+' บรรทัด)');}await sleep(200);setPrintStatus('เลื่อนกระดาษ... (AD)');await writeChar(ctrlChar,new Uint8Array([0x22,0x21,0xAD,0x00,0x01,0x00,0x00,0x00,0xFF]));setPrintStatus('พิมพ์รูปเสร็จ ✅ ดูที่เครื่องพิมพ์ว่ากระดาษออกไหม');unlockPrint();}catch(e){unlockPrint();setPrintStatus('พิมพ์รูปไม่สำเร็จ: '+e.message,true);alert('พิมพ์รูปไม่สำเร็จ: '+e.message);}}
-async function printReceipt(r){if(!dataChar||!ctrlChar||!notifyChar){setPrintStatus('ยังไม่เชื่อมต่อเครื่องพิมพ์ - กดเชื่อมต่อก่อน',true);alert('ยังไม่เชื่อมต่อเครื่องพิมพ์');return}if(!lockPrint())return;try{let h=drawReceiptToCanvas(r);let canvas=document.getElementById('printCanvas');let ctx=canvas.getContext('2d');let img=ctx.getImageData(0,0,384,h);setPrintStatus('กำลังปลุกหัวพิมพ์... (เช็กสถานะ A1)');await writeChar(ctrlChar,new Uint8Array([0x22,0x21,0xA1,0x00,0x01,0x00,0x00,0x00,0xFF]));await sleep(100);setPrintStatus('กำลังตั้งความเข้ม... (A2)');await writeChar(ctrlChar,new Uint8Array([0x22,0x21,0xA2,0x00,0x01,0x00,0x65,crc8([0x65]),0xFF]));await sleep(100);let hL=h&0xFF,hH=(h>>8)&0xFF;setPrintStatus('กำลังเริ่มพิมพ์... (A9 สูง '+h+' จุด)');await writeChar(ctrlChar,new Uint8Array([0x22,0x21,0xA9,0x00,0x04,0x00,hL,hH,0x30,0x00,crc8([hL,hH,0x30,0x00]),0xFF]));await sleep(300);for(let yy=0;yy<h;yy++){let row=new Uint8Array(48);for(let xx=0;xx<384;xx++){let idx=(yy*384+xx)*4;let gray=(img.data[idx]+img.data[idx+1]+img.data[idx+2])/3;if(gray<128)row[Math.floor(xx/8)]|=(1<<(xx%8));}if(dataChar.properties.writeWithoutResponse){await dataChar.writeValueWithoutResponse(row);}else{await dataChar.writeValueWithResponse(row);}await sleep(20);if(yy%50===0||yy===h-1)setPrintStatus('กำลังส่งภาพ '+Math.round((yy+1)/h*100)+'%... ('+(yy+1)+'/'+h+' บรรทัด)');}await sleep(200);setPrintStatus('เลื่อนกระดาษ... (AD)');await writeChar(ctrlChar,new Uint8Array([0x22,0x21,0xAD,0x00,0x01,0x00,0x00,0x00,0xFF]));setPrintStatus('พิมพ์เสร็จ ✅ ดูที่เครื่องพิมพ์ว่ากระดาษออกไหม');unlockPrint();}catch(e){unlockPrint();setPrintStatus('พิมพ์ไม่สำเร็จ: '+e.message,true);alert('พิมพ์ไม่สำเร็จ: '+e.message)}}
-async function testPrint(){if(!dataChar||!ctrlChar){setPrintStatus('ยังไม่เชื่อมต่อเครื่องพิมพ์',true);alert('ยังไม่เชื่อมต่อเครื่องพิมพ์');return}if(!lockPrint())return;try{setPrintStatus('ทดสอบ: กำลังปลุกหัวพิมพ์... (A1)');await writeChar(ctrlChar,new Uint8Array([0x22,0x21,0xA1,0x00,0x01,0x00,0x00,0x00,0xFF]));await sleep(100);await writeChar(ctrlChar,new Uint8Array([0x22,0x21,0xA2,0x00,0x01,0x00,0x65,crc8([0x65]),0xFF]));await sleep(100);let h=80;let hL=h&0xFF,hH=(h>>8)&0xFF;await writeChar(ctrlChar,new Uint8Array([0x22,0x21,0xA9,0x00,0x04,0x00,hL,hH,0x30,0x00,crc8([hL,hH,0x30,0x00]),0xFF]));await sleep(300);for(let yy=0;yy<h;yy++){let row=new Uint8Array(48);for(let xx=0;xx<200;xx++){if(yy<10||yy>=70)row[Math.floor(xx/8)]|=(1<<(xx%8));}if(dataChar.properties.writeWithoutResponse){await dataChar.writeValueWithoutResponse(row);}else{await dataChar.writeValueWithResponse(row);}await sleep(20);}await sleep(200);await writeChar(ctrlChar,new Uint8Array([0x22,0x21,0xAD,0x00,0x01,0x00,0x00,0x00,0xFF]));setPrintStatus('ทดสอบเสร็จ ✅ ดูว่ากระดาษออกไหม');unlockPrint();}catch(e){unlockPrint();setPrintStatus('ทดสอบไม่สำเร็จ: '+e.message,true);alert('ทดสอบไม่สำเร็จ: '+e.message)}}
-document.getElementById('dateInput').value=todayStr();applySettings();refreshCustomerSelect();renderCust();calc();showBackupTime();
-async function installApp(){var b=document.getElementById('installBtn');if(window.matchMedia('(display-mode: standalone)').matches){b.textContent='✅ ติดตั้งแล้ว เปิดจากไอคอนหน้าจอหลักได้เลย';return;}if(window.__installPrompt){var p=window.__installPrompt;window.__installPrompt=null;await p.prompt();var r=await p.userChoice;if(r.outcome==='accepted'){b.textContent='⏳ กำลังติดตั้ง รอสักครู่แล้วดูหน้าจอหลัก';}else{b.textContent='📲 ติดตั้งแอปลงเครื่อง';alert('ยังไม่ได้ติดตั้งครับ กดปุ่มติดตั้งอีกครั้ง หรือกดจุดสามจุดมุมขวาบนของ Chrome แล้วเลือก ติดตั้งแอป');}return;}alert('Chrome ยังไม่พร้อมให้ติดตั้งจากปุ่มนี้ครับ ให้กดจุดสามจุดมุมขวาบนของ Chrome แล้วเลือก ติดตั้งแอป หรือ เพิ่มลงในหน้าจอหลัก แล้วกด ติดตั้ง อีกครั้งครับ');}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
-</script></body></html>
+      saveJson(CUST_KEY, list);
+      document.getElementById('inMeter').value = '';
+      document.getElementById('inName').value = '';
+      document.getElementById('inStart').value = '';
+      renderCustomers();
+      renderCustomerSelect();
+    }
+
+    function editCustomer(id) {
+      const c = loadJson(CUST_KEY, []).find(x => x.id === id);
+      if (!c) return;
+      editingCustId = id;
+      document.getElementById('villageCust').value = c.moo;
+      document.getElementById('inMeter').value = c.meter;
+      document.getElementById('inName').value = c.name;
+      document.getElementById('inStart').value = c.start;
+      document.getElementById('inStartDate').value = c.startDate || todayISO();
+      document.getElementById('custFormTitle').textContent = 'แก้ไขข้อมูลผู้ใช้น้ำ';
+      document.getElementById('addCustBtn').textContent = 'บันทึกการแก้ไข';
+      document.getElementById('cancelEditBtn').style.display = 'block';
+    }
+
+    function cancelEdit() {
+      editingCustId = null;
+      document.getElementById('inMeter').value = '';
+      document.getElementById('inName').value = '';
+      document.getElementById('inStart').value = '';
+      document.getElementById('custFormTitle').textContent = 'เพิ่มผู้ใช้น้ำใหม่';
+      document.getElementById('addCustBtn').textContent = 'เพิ่มผู้ใช้น้ำ';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    function renderCustomers() {
+      const list = loadJson(CUST_KEY, []);
+      document.getElementById('custCount').textContent = list.length;
+      const box = document.getElementById('custList');
+      if (!list.length) {
+        box.textContent = 'ยังไม่มีรายชื่อผู้ใช้น้ำ';
+        return;
+      }
+      box.innerHTML = list.map(c =>
+        `<div style="padding:8px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div><b>${c.name}</b> <span class="badge">หมู่ ${c.moo}</span><br>มิเตอร์: ${c.meter} (เริ่มต้น ${c.start})</div>
+          <button type="button" class="gray" style="border:0;padding:6px 10px;border-radius:8px;cursor:pointer;" onclick="editCustomer('${c.id}')">แก้ไข</button>
+        </div>`
+      ).join('');
+    }
+
+    function populateMonthFilters() {
+      const logs = loadJson(LOG_KEY, []);
+      const months = new Set([todayISO().slice(0, 7)]);
+      logs.forEach(l => { if (l.date) months.add(l.date.slice(0, 7)); });
+      const sorted = Array.from(months).sort().reverse();
+      const html = sorted.map(m => `<option value="${m}">${m}</option>`).join('');
+
+      const fSel = document.getElementById('filterMonth');
+      const mSel = document.getElementById('missMonth');
+      const prevF = fSel.value;
+      const prevM = mSel.value;
+      fSel.innerHTML = `<option value="">ทุกเดือน</option>` + html;
+      mSel.innerHTML = html;
+      if (prevF) fSel.value = prevF;
+      if (prevM) mSel.value = prevM;
+    }
+
+    function renderTable() {
+      const month = document.getElementById('filterMonth').value;
+      const logs = loadJson(LOG_KEY, []).filter(l => !month || (l.date || '').startsWith(month));
+      const totalUnits = logs.reduce((s, l) => s + (Number(l.units) || 0), 0);
+      const totalMoney = logs.reduce((s, l) => s + (Number(l.amount) || 0), 0);
+
+      document.getElementById('sCount').textContent = logs.length;
+      document.getElementById('sUnits').textContent = totalUnits;
+      document.getElementById('sMoney').textContent = totalMoney.toLocaleString('th-TH');
+
+      document.getElementById('logTableBody').innerHTML = logs.map(l =>
+        `<tr>
+          <td>${l.date}</td>
+          <td>${l.moo}</td>
+          <td>${l.meter}</td>
+          <td>${l.name}</td>
+          <td>${l.units}</td>
+          <td>${Number(l.amount).toLocaleString('th-TH')}</td>
+        </tr>`
+      ).join('') || '<tr><td colspan="6">ยังไม่มีข้อมูลการจดในเดือนนี้</td></tr>';
+    }
+
+    function shareLineSummary() {
+      const month = document.getElementById('filterMonth').value || 'ทุกเดือน';
+      const summary = [
+        `สรุปค่าน้ำ ${getFullVillageTitle()}`,
+        `ประจำเดือน: ${month}`,
+        `จำนวนบิล: ${document.getElementById('sCount').textContent} รายการ`,
+        `หน่วยรวม: ${document.getElementById('sUnits').textContent} หน่วย`,
+        `ยอดรวม: ${document.getElementById('sMoney').textContent} บาท`
+      ].join('\n');
+      window.open('https://line.me?' + encodeURIComponent(summary), '_blank');
+    }
+
+    function renderMissing() {
+      const month = document.getElementById('missMonth').value;
+      const moo = document.getElementById('missVillage').value;
+      const logs = loadJson(LOG_KEY, []).filter(l => (l.date || '').startsWith(month));
+      const recordedIds = new Set(logs.map(l => l.custId));
+      const missing = loadJson(CUST_KEY, []).filter(c =>
+        (!moo || String(c.moo) === String(moo)) && !recordedIds.has(c.id)
+      );
+
+      const box = document.getElementById('missList');
+      if (!missing.length) {
+        box.textContent = 'จดครบทุกรายชื่อแล้วในเดือนนี้';
+        return;
+      }
+      box.innerHTML = missing.map(c =>
+        `<div style="padding:6px 0;border-bottom:1px solid #eee;">หมู่ ${c.moo} • <b>${c.name}</b> (มิเตอร์ ${c.meter})</div>`
+      ).join('');
+    }
+
+    function buildBackupObject() {
+      return {
+        session: getSession(),
+        customers: loadJson(CUST_KEY, []),
+        logs: loadJson(LOG_KEY, []),
+        rate: localStorage.getItem(RATE_KEY) || '7',
+        meterFee: localStorage.getItem(FEE_KEY) || '10',
+        exportedAt: new Date().toISOString()
+      };
+    }
+
+    function createLineBackupText() {
+      const jsonStr = JSON.stringify(buildBackupObject());
+      return LINE_BACKUP_PREFIX + btoa(unescape(encodeURIComponent(jsonStr)));
+    }
+
+    function markBackupTime() {
+      const now = new Date().toLocaleString('th-TH');
+      localStorage.setItem(LAST_BACKUP_KEY, now);
+      document.getElementById('lastBackup').textContent = now;
+    }
+
+    function copyLineBackup() {
+      const text = createLineBackupText();
+      document.getElementById('lineTextBox').value = text;
+      markBackupTime();
+      const msg = document.getElementById('sheetMsg');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          msg.textContent = 'คัดลอกข้อความสำรองแล้ว นำไปวางส่งในแชท LINE ได้เลย';
+        }).catch(() => {
+          msg.textContent = 'สร้างข้อความในช่องด้านบนแล้ว กดเลือกทั้งหมดและคัดลอกไปวางใน LINE';
+        });
+      } else {
+        msg.textContent = 'สร้างข้อความในช่องด้านบนแล้ว กดเลือกทั้งหมดและคัดลอกไปวางใน LINE';
+      }
+    }
+
+    function backupLine() {
+      const text = createLineBackupText();
+      document.getElementById('lineTextBox').value = text;
+      markBackupTime();
+      const msg = document.getElementById('sheetMsg');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      if (text.length <= 3500) {
+        window.open('https://line.me?' + encodeURIComponent(text), '_blank');
+        msg.textContent = 'เปิดหน้าส่งไปที่ LINE และคัดลอกข้อความสำรองไว้แล้ว';
+      } else {
+        msg.textContent = 'ข้อมูลมีขนาดใหญ่ คัดลอกลงคลิปบอร์ดแล้ว เปิดแชท LINE (เช่น Keep Memo) แล้วกดวางส่งได้เลย';
+      }
+    }
+
+    function applyRestoredObject(data) {
+      if (data.session) saveJson(SESSION_KEY, data.session);
+      if (Array.isArray(data.customers)) saveJson(CUST_KEY, data.customers);
+      if (Array.isArray(data.logs)) saveJson(LOG_KEY, data.logs);
+      if (data.rate !== undefined) localStorage.setItem(RATE_KEY, String(data.rate));
+      if (data.meterFee !== undefined) localStorage.setItem(FEE_KEY, String(data.meterFee));
+    }
+
+    function restoreLineFromText() {
+      const raw = document.getElementById('lineTextBox').value.trim();
+      const msg = document.getElementById('sheetMsg');
+      if (!raw.startsWith(LINE_BACKUP_PREFIX)) {
+        msg.textContent = 'รูปแบบข้อความไม่ถูกต้อง ต้องขึ้นต้นด้วย WATER_BACKUP:';
+        return;
+      }
+      try {
+        const jsonStr = decodeURIComponent(escape(atob(raw.slice(LINE_BACKUP_PREFIX.length).trim())));
+        applyRestoredObject(JSON.parse(jsonStr));
+        msg.textContent = 'กู้คืนข้อมูลจากข้อความ LINE สำเร็จแล้ว';
+        applySession();
+      } catch (e) {
+        msg.textContent = 'ไม่สามารถอ่านข้อมูลได้ กรุณาตรวจสอบว่าคัดลอกข้อความจาก LINE มาครบทั้งก้อน';
+      }
+    }
+
+    function restoreLineFile(input) {
+      const file = input.files && input.files[0];
+      const msg = document.getElementById('sheetMsg');
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyRestoredObject(JSON.parse(String(reader.result)));
+          msg.textContent = 'กู้คืนข้อมูลจากไฟล์สำรองเรียบร้อยแล้ว';
+          applySession();
+        } catch (e) {
+          msg.textContent = 'ไฟล์สำรองไม่ถูกต้อง';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function renderAll() {
+      document.getElementById('date').value = document.getElementById('date').value || todayISO();
+      document.getElementById('inStartDate').value = document.getElementById('inStartDate').value || todayISO();
+      document.getElementById('rate').value = localStorage.getItem(RATE_KEY) || '7';
+      document.getElementById('meterFee').value = localStorage.getItem(FEE_KEY) || '10';
+      document.getElementById('lastBackup').textContent = localStorage.getItem(LAST_BACKUP_KEY) || 'ยังไม่เคยสำรอง';
+      renderCustomers();
+      renderCustomerSelect();
+      populateMonthFilters();
+      renderTable();
+      renderMissing();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applySession();
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
