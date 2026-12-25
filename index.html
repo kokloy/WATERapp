@@ -21,7 +21,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid 
 .rtable{font-size:15px;margin-top:8px}.rtable th{padding:10px 4px;font-size:15px}.rtable td{padding:4px}.rtable td input{padding:10px 4px;text-align:center;font-size:18px;font-weight:700;border:1px solid #bbb}.rtable tfoot th{font-size:17px;padding:11px 4px;background:#fff3cd;color:#000}
 </style></head>
 <body>
-<header><h1 id="appTitle">💧 การประปาบ้านโคกลอย</h1><p id="appSub">อัตราค่าน้ำ 5 บาท / หน่วย • เครื่องพิมพ์ MXW-W5 (C15 PRO)</p></header>
+<div id="loginPage" style="display:none;position:fixed;inset:0;background:#0b6b3a;z-index:999;overflow:auto;padding:24px 16px"><div style="max-width:480px;margin:40px auto;background:#fff;border-radius:16px;padding:24px"><div style="text-align:center;font-size:52px">💧</div><h2 style="text-align:center;margin:4px 0">แอปจดมิเตอร์น้ำประปาหมู่บ้าน</h2><p style="text-align:center;color:#555;line-height:1.7">จดมิเตอร์ คิดค่าน้ำอัตโนมัติ พิมพ์ใบเสร็จ<br>เช็กบ้านที่ตกหล่น ส่งตารางทาง LINE<br>สำรองข้อมูลเข้า LINE ของตัวเอง</p><label>ชื่อหมู่บ้าน</label><input id="loginVillage" placeholder="เช่น บ้านปลื้ม" style="width:100%;padding:14px;font-size:18px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box"><label style="display:block;margin-top:14px">รหัสเปิดใช้</label><input id="loginCode" placeholder="รหัสที่ได้รับจากผู้ขาย" style="width:100%;padding:14px;font-size:18px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box"><button class="btn green" style="width:100%;margin-top:18px;padding:16px;font-size:19px" onclick="doLogin()">เริ่มใช้งาน</button><p class="small" style="text-align:center">ใส่แค่ครั้งแรกครั้งเดียว ครั้งต่อไปกดไอคอนเข้าแอปได้เลย</p></div></div><header><h1 id="appTitle">💧 การประปาบ้านโคกลอย</h1><p id="appSub">อัตราค่าน้ำ 5 บาท / หน่วย • เครื่องพิมพ์ MXW-W5 (C15 PRO)</p></header>
 <nav><button class="on" onclick="show(1,this)">🧾 จดมิเตอร์</button><button onclick="show(5,this)">✅ เช็กตกหล่น</button><button onclick="show(2,this)">👥 ลูกบ้าน</button><button onclick="show(3,this)">📊 ตาราง LINE</button><button onclick="show(6,this)">📋 รายงาน</button><button onclick="show(4,this)">💾 สำรอง</button><button onclick="show(7,this)">⚙️ ตั้งค่า</button></nav>
 
 <!-- PAGE 1 -->
@@ -72,15 +72,11 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid 
 <!-- PAGE 4 -->
 <div id="p4" class="page">
 <div class="card"><b>สำรองข้อมูล</b>
-<button class="btn green" onclick="backupToSheet()">📤 สำรองข้อมูลไปชีต</button>
-<button class="btn orange" onclick="restoreFromSheet()">♻️ กู้คืนข้อมูลจากชีต</button>
-<p class="small" id="sheetMsg">ลิงก์ชีตใส่ไว้ให้แล้ว กดปุ่มเขียวด้านบนได้เลย</p>
+<button class="btn green" onclick="backupLine()">💬 สำรองข้อมูลส่งเข้า LINE</button>
+<button class="btn orange" onclick="document.getElementById('restoreFile').click()">♻️ กู้คืนข้อมูลจากไฟล์ใน LINE</button>
+<input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreLine(this)">
+<p class="small" id="sheetMsg">กดปุ่มเขียวแล้วเลือกส่งเข้าแชตตัวเองหรือกลุ่มสำรองประปาใน LINE เก็บไฟล์ไว้ กู้คืนให้โหลดไฟล์นั้นลงเครื่องก่อน แล้วกดปุ่มส้มเลือกไฟล์</p>
 <p class="small">สำรองล่าสุด: <span id="lastBackup">ยังไม่เคยสำรอง</span></p>
-<button class="btn gray" onclick="let d=document.getElementById('moreBackup');d.style.display=d.style.display==='none'?'block':'none';this.textContent=d.style.display==='none'?'⚙️ เพิ่มเติม':'⚙️ ซ่อนเพิ่มเติม'">⚙️ เพิ่มเติม</button>
-<div id="moreBackup" style="display:none">
-<button class="btn dark" onclick="exportCSV()">⬇️ ดาวน์โหลด CSV</button>
-<button class="btn orange" onclick="if(confirm('ลบข้อมูลจดทั้งหมด?')){localStorage.removeItem(KEY+'records');renderTable();}">🗑️ ล้างข้อมูลจด</button>
-</div>
 </div>
 </div>
 
@@ -211,7 +207,7 @@ document.getElementById('setName').value=SET.name;document.getElementById('setRa
 function copySheetCode(){let t=document.getElementById('sheetCode');t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);else document.execCommand('copy');alert('คัดลอกโค้ดชีทแล้วครับ เอาไปวางใน Apps Script ได้เลย');}
 function saveSettings(){let name=document.getElementById('setName').value.trim();let rate=parseFloat(document.getElementById('setRate').value);let min=parseFloat(document.getElementById('setMin').value);let villages=document.getElementById('setVillages').value.trim();
 if(!name){alert('กรอกชื่อหมู่บ้านก่อนครับ');return;}if(isNaN(rate)||rate<0){alert('กรอกค่าน้ำหน่วยละก่อนครับ');return;}if(isNaN(min)||min<0)min=0;if(!villages){alert('กรอกหมู่ที่มีก่อนครับ เช่น 3,6,9');return;}
-let sheetUrl=document.getElementById('setSheetUrl').value.trim();if(sheetUrl&&!sheetUrl.includes('script.google.com')){alert('ลิงก์ชีทไม่ถูกครับ ต้องเป็นลิงก์ script.google.com ลงท้าย /exec');return;}SET={name:name,rate:rate,min:min,villages:villages,sheetUrl:sheetUrl};localStorage.setItem(KEY+'settings',JSON.stringify(SET));applySettings();refreshCustomerSelect();calc();document.getElementById('setMsg').textContent='บันทึกแล้ว ✅ การประปา'+name+' ค่าน้ำหน่วยละ '+rate+' บาท ขั้นต่ำ '+min+' บาท';}
+let sheetUrl=document.getElementById('setSheetUrl').value.trim();if(sheetUrl&&!sheetUrl.includes('script.google.com')){alert('ลิงก์ชีทไม่ถูกครับ ต้องเป็นลิงก์ script.google.com ลงท้าย /exec');return;}SET={name:name,rate:rate,min:min,villages:villages,sheetUrl:sheetUrl,loginCode:SET.loginCode};localStorage.setItem(KEY+'settings',JSON.stringify(SET));applySettings();refreshCustomerSelect();calc();document.getElementById('setMsg').textContent='บันทึกแล้ว ✅ การประปา'+name+' ค่าน้ำหน่วยละ '+rate+' บาท ขั้นต่ำ '+min+' บาท';}
 function show(n,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById('p'+n).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');if(n==3)renderTable();if(n==2)renderCust();if(n==5)renderMissing();if(n==6)renderReport(false);}
 function todayStr(){let d=new Date();return d.toISOString().slice(0,10)}
 function fmtDate(dstr){if(!dstr)return'';let [y,m,d]=dstr.split('-');return d+'/'+m+'/'+(parseInt(y)+543)}
